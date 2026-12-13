@@ -18,13 +18,13 @@
 #include "core/types.hpp"
 #include "directional_light.hpp"
 #include "mesh.hpp"
+#include "mesh_data.hpp"
 #include "platform/context.hpp"
 #include "platform/program.hpp"
 #include "platform/renderer.hpp"
 #include "platform/texture.hpp"
 #include "platform/window.hpp"
 #include "point_light.hpp"
-#include "primitives.hpp"
 
 using platform::Context;
 using platform::Program;
@@ -63,12 +63,12 @@ int main() {
 
   Renderer::SetMultisampling(true);
 
-  auto cube_mesh{Mesh::Create(primitives::MakeCube())};
+  auto cube_mesh{Mesh::Create(MeshData::Cube())};
   if (!cube_mesh) {
     return EXIT_FAILURE;
   }
 
-  auto plane_mesh{Mesh::Create(primitives::MakePlane())};
+  auto plane_mesh{Mesh::Create(MeshData::Plane())};
   if (!plane_mesh) {
     return EXIT_FAILURE;
   }

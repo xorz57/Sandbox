@@ -1,11 +1,8 @@
-#include "primitives.hpp"
-
-#include "core/types.hpp"
 #include "mesh_data.hpp"
 
-namespace primitives {
+#include "core/types.hpp"
 
-MeshData MakeTriangle() {
+MeshData MeshData::Triangle() {
   // clang-format off
   return MeshData{
       .vertices =
@@ -20,7 +17,7 @@ MeshData MakeTriangle() {
   // clang-format on
 }
 
-MeshData MakeQuad() {
+MeshData MeshData::Quad() {
   // clang-format off
   return MeshData{
       .vertices =
@@ -36,7 +33,7 @@ MeshData MakeQuad() {
   // clang-format on
 }
 
-MeshData MakePlane() {
+MeshData MeshData::Plane() {
   constexpr u32 segments{10};
   constexpr u32 stride{segments + 1};
 
@@ -67,7 +64,7 @@ MeshData MakePlane() {
   return plane;
 }
 
-MeshData MakeCube() {
+MeshData MeshData::Cube() {
   MeshData cube;
   cube.vertices.reserve(24);
   cube.indices.reserve(36);
@@ -102,4 +99,3 @@ MeshData MakeCube() {
   return cube;
 }
 
-} // namespace primitives

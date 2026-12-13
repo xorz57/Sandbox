@@ -30,7 +30,7 @@ target_sources(
           src/platform/window.cpp
           src/camera.cpp
           src/mesh.cpp
-          src/primitives.cpp)
+          src/mesh_data.cpp)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE glad::glad)
 target_link_libraries(${PROJECT_NAME} PRIVATE glm::glm)
