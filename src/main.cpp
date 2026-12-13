@@ -33,7 +33,6 @@ using platform::Renderer;
 using platform::Texture;
 using platform::Window;
 
-// NOLINTNEXTLINE(readability-function-cognitive-complexity)
 int main() {
   if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
     spdlog::error("SDL: failed to initialize: {}.", SDL_GetError());
