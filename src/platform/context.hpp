@@ -25,11 +25,11 @@ public:
   Context &operator=(const Context &) = delete;
   Context &operator=(Context &&other) noexcept;
 
-  [[nodiscard]] static std::optional<Context> Create(const std::optional<Window> &window);
+  [[nodiscard]] static std::optional<Context> Create(const Window &window);
 
   static void SetVSyncMode(VSyncMode mode);
 
-  static void SwapBuffers(const std::optional<Window> &window);
+  static void SwapBuffers(const Window &window);
 
   [[nodiscard]] SDL_GLContext GetHandle() const;
 

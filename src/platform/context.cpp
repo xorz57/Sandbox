@@ -46,12 +46,8 @@ Context &Context::operator=(Context &&other) noexcept {
   return *this;
 }
 
-std::optional<Context> Context::Create(const std::optional<Window> &window) {
-  if (!window) {
-    return std::nullopt;
-  }
-
-  SDL_GLContext handle{SDL_GL_CreateContext(window->GetHandle())};
+std::optional<Context> Context::Create(const Window &window) {
+  SDL_GLContext handle{SDL_GL_CreateContext(window.GetHandle())};
   if (handle == nullptr) {
     spdlog::error("Context: failed to create OpenGL context: {}.", SDL_GetError());
     return std::nullopt;
@@ -77,12 +73,8 @@ void Context::SetVSyncMode(VSyncMode mode) {
   spdlog::error("Context: failed to set vertical synchronization mode: {}.", SDL_GetError());
 }
 
-void Context::SwapBuffers(const std::optional<Window> &window) {
-  if (!window) {
-    return;
-  }
-
-  SDL_GL_SwapWindow(window->GetHandle());
+void Context::SwapBuffers(const Window &window) {
+  SDL_GL_SwapWindow(window.GetHandle());
 }
 
 SDL_GLContext Context::GetHandle() const { return m_handle; }

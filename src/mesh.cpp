@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "core/types.hpp"
+#include "mesh_data.hpp"
 #include "platform/buffer.hpp"
 #include "platform/renderer.hpp"
 #include "platform/vertex_array.hpp"

@@ -2,7 +2,6 @@
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3/SDL_init.h>
-#include <SDL3/SDL_keycode.h>
 #include <SDL3/SDL_timer.h>
 #include <glm/ext/scalar_constants.hpp>
 #include <glm/glm.hpp>
@@ -53,7 +52,7 @@ int main() {
     return EXIT_FAILURE;
   }
 
-  auto context{Context::Create(window)};
+  auto context{Context::Create(*window)};
   if (!context) {
     return EXIT_FAILURE;
   }
@@ -207,7 +206,7 @@ int main() {
       cube_mesh->Draw();
     }
 
-    Context::SwapBuffers(window);
+    Context::SwapBuffers(*window);
   }
 
   return EXIT_SUCCESS;

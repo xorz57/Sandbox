@@ -17,6 +17,8 @@
 #include "core/scope_exit.hpp"
 #include "core/types.hpp"
 
+namespace platform {
+
 namespace {
 
 [[nodiscard]] std::optional<u32> CompileShader(u32 type, const char *source) {
@@ -90,7 +92,7 @@ namespace {
 [[nodiscard]] std::optional<std::string> ReadFile(const std::filesystem::path &path) {
   const std::ifstream file{path, std::ios::in | std::ios::binary};
   if (!file) {
-    spdlog::error("Shader: failed to open file '{}'.", path.string());
+    spdlog::error("Program: failed to open file '{}'.", path.string());
     return std::nullopt;
   }
 
@@ -101,8 +103,6 @@ namespace {
 }
 
 } // namespace
-
-namespace platform {
 
 Program::~Program() { Reset(); }
 
@@ -235,7 +235,7 @@ i32 Program::GetUniformLocation(std::string_view name) const {
   const auto it{m_uniform_locations.emplace(std::string{name}, -1).first};
   it->second = glGetUniformLocation(m_handle, it->first.c_str());
   if (it->second == -1) {
-    spdlog::warn("Shader: uniform '{}' not found.", name);
+    spdlog::warn("Program: uniform '{}' not found.", name);
   }
 
   return it->second;
