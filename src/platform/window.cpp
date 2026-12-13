@@ -43,7 +43,7 @@ std::optional<Window> Window::Create(const char *title, i32 width, i32 height) {
 
   for (const auto &[key, value] : attributes) {
     if (!SDL_GL_SetAttribute(key, value)) {
-      spdlog::error("Window: failed to set OpenGL attribute {}: {}.", static_cast<i32>(key), SDL_GetError());
+      SPDLOG_ERROR("Window: failed to set OpenGL attribute {}: {}.", static_cast<i32>(key), SDL_GetError());
       return std::nullopt;
     }
   }
@@ -52,7 +52,7 @@ std::optional<Window> Window::Create(const char *title, i32 width, i32 height) {
 
   SDL_Window *handle{SDL_CreateWindow(title, width, height, flags)};
   if (handle == nullptr) {
-    spdlog::error("Window: failed to create SDL window: {}.", SDL_GetError());
+    SPDLOG_ERROR("Window: failed to create SDL window: {}.", SDL_GetError());
     return std::nullopt;
   }
 
@@ -69,7 +69,7 @@ void Window::SetFullscreen(bool enabled) {
     return;
   }
 
-  spdlog::error("Window: failed to set fullscreen: {}.", SDL_GetError());
+  SPDLOG_ERROR("Window: failed to set fullscreen: {}.", SDL_GetError());
 }
 
 std::pair<i32, i32> Window::GetSize() const {

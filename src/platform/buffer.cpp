@@ -30,14 +30,14 @@ Buffer &Buffer::operator=(Buffer &&other) noexcept {
 
 std::optional<Buffer> Buffer::Create(std::span<const std::byte> data) {
   if (data.empty()) {
-    spdlog::error("Buffer: data must not be empty.");
+    SPDLOG_ERROR("Buffer: data must not be empty.");
     return std::nullopt;
   }
 
   u32 handle{};
   glCreateBuffers(1, &handle);
   if (handle == 0) {
-    spdlog::error("Buffer: failed to create OpenGL buffer.");
+    SPDLOG_ERROR("Buffer: failed to create OpenGL buffer.");
     return std::nullopt;
   }
 

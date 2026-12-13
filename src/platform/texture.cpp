@@ -45,7 +45,7 @@ std::optional<Texture> Texture::Create(const std::filesystem::path &path, ColorS
   i32 channel_count{};
   stbi_uc *pixels{stbi_load(path.string().c_str(), &width, &height, &channel_count, 0)};
   if (pixels == nullptr) {
-    spdlog::error("Texture: failed to load '{}': {}.", path.string(), stbi_failure_reason());
+    SPDLOG_ERROR("Texture: failed to load '{}': {}.", path.string(), stbi_failure_reason());
     return std::nullopt;
   }
   ScopeExit pixels_guard{[pixels] { stbi_image_free(pixels); }};
@@ -53,7 +53,7 @@ std::optional<Texture> Texture::Create(const std::filesystem::path &path, ColorS
   i32 max_texture_size{};
   glGetIntegerv(GL_MAX_TEXTURE_SIZE, &max_texture_size);
   if (width > max_texture_size || height > max_texture_size) {
-    spdlog::error("Texture: size {}x{} exceeds the maximum supported size of {}.", width, height, max_texture_size);
+    SPDLOG_ERROR("Texture: size {}x{} exceeds the maximum supported size of {}.", width, height, max_texture_size);
     return std::nullopt;
   }
 
@@ -83,14 +83,14 @@ std::optional<Texture> Texture::Create(const std::filesystem::path &path, ColorS
     pixel_format.type = GL_UNSIGNED_BYTE;
     break;
   default:
-    spdlog::error("Texture: unsupported channel count {} in '{}'.", channel_count, path.string());
+    SPDLOG_ERROR("Texture: unsupported channel count {} in '{}'.", channel_count, path.string());
     return std::nullopt;
   }
 
   u32 handle{};
   glCreateTextures(GL_TEXTURE_2D, 1, &handle);
   if (handle == 0) {
-    spdlog::error("Texture: failed to create OpenGL texture.");
+    SPDLOG_ERROR("Texture: failed to create OpenGL texture.");
     return std::nullopt;
   }
 

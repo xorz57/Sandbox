@@ -29,7 +29,7 @@ std::optional<VertexArray> VertexArray::Create() {
   u32 handle{};
   glCreateVertexArrays(1, &handle);
   if (handle == 0) {
-    spdlog::error("VertexArray: failed to create OpenGL vertex array.");
+    SPDLOG_ERROR("VertexArray: failed to create OpenGL vertex array.");
     return std::nullopt;
   }
 

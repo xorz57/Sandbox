@@ -24,7 +24,7 @@ namespace {
 [[nodiscard]] std::optional<u32> CompileShader(u32 type, const char *source) {
   const u32 handle{glCreateShader(type)};
   if (handle == 0) {
-    spdlog::error("Shader: failed to create shader object.");
+    SPDLOG_ERROR("Shader: failed to create shader object.");
     return std::nullopt;
   }
   ScopeExit shader_guard{[handle] { glDeleteShader(handle); }};
@@ -44,7 +44,7 @@ namespace {
       info_log.resize(static_cast<usize>(info_log_length) - 1);
     }
 
-    spdlog::error("Shader: compilation failed:\n{}", info_log);
+    SPDLOG_ERROR("Shader: compilation failed:\n{}", info_log);
     return std::nullopt;
   }
 
@@ -56,7 +56,7 @@ namespace {
 [[nodiscard]] std::optional<u32> LinkProgram(u32 vs_handle, u32 fs_handle) {
   const u32 handle{glCreateProgram()};
   if (handle == 0) {
-    spdlog::error("Program: failed to create program object.");
+    SPDLOG_ERROR("Program: failed to create program object.");
     return std::nullopt;
   }
   ScopeExit program_guard{[handle] { glDeleteProgram(handle); }};
@@ -80,7 +80,7 @@ namespace {
       info_log.resize(static_cast<usize>(info_log_length) - 1);
     }
 
-    spdlog::error("Program: linking failed:\n{}", info_log);
+    SPDLOG_ERROR("Program: linking failed:\n{}", info_log);
     return std::nullopt;
   }
 
@@ -92,7 +92,7 @@ namespace {
 [[nodiscard]] std::optional<std::string> ReadFile(const std::filesystem::path &path) {
   const std::ifstream file{path, std::ios::in | std::ios::binary};
   if (!file) {
-    spdlog::error("Program: failed to open file '{}'.", path.string());
+    SPDLOG_ERROR("Program: failed to open file '{}'.", path.string());
     return std::nullopt;
   }
 

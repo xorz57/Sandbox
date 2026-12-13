@@ -49,14 +49,14 @@ Context &Context::operator=(Context &&other) noexcept {
 std::optional<Context> Context::Create(const Window &window) {
   SDL_GLContext handle{SDL_GL_CreateContext(window.GetHandle())};
   if (handle == nullptr) {
-    spdlog::error("Context: failed to create OpenGL context: {}.", SDL_GetError());
+    SPDLOG_ERROR("Context: failed to create OpenGL context: {}.", SDL_GetError());
     return std::nullopt;
   }
   ScopeExit context_guard{[handle] { SDL_GL_DestroyContext(handle); }};
 
   // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
   if (gladLoadGL(reinterpret_cast<GLADloadfunc>(SDL_GL_GetProcAddress)) == 0) {
-    spdlog::error("Context: failed to initialize GLAD.");
+    SPDLOG_ERROR("Context: failed to initialize GLAD.");
     return std::nullopt;
   }
 
@@ -70,7 +70,7 @@ void Context::SetVSyncMode(VSyncMode mode) {
     return;
   }
 
-  spdlog::error("Context: failed to set vertical synchronization mode: {}.", SDL_GetError());
+  SPDLOG_ERROR("Context: failed to set vertical synchronization mode: {}.", SDL_GetError());
 }
 
 void Context::SwapBuffers(const Window &window) {
