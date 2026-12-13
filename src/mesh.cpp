@@ -18,12 +18,17 @@ using platform::Buffer;
 using platform::Renderer;
 using platform::VertexArray;
 
-std::optional<Mesh> Mesh::Create(const MeshData &mesh_data) {
-  const std::span<const Vertex> vertices{mesh_data.vertices};
-  const std::span<const u32> indices{mesh_data.indices};
+std::optional<Mesh> Mesh::Create(const MeshData &data) {
+  const std::span<const Vertex> vertices{data.vertices};
+  const std::span<const u32> indices{data.indices};
 
-  if (vertices.empty() || indices.empty()) {
-    spdlog::error("Mesh: vertices and indices must not be empty.");
+  if (vertices.empty()) {
+    spdlog::error("Mesh: vertices must not be empty.");
+    return std::nullopt;
+  }
+
+  if (indices.empty()) {
+    spdlog::error("Mesh: indices must not be empty.");
     return std::nullopt;
   }
 
