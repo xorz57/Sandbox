@@ -1,17 +1,14 @@
 #pragma once
 
 #include <optional>
-#include <span>
 
 #include "core/types.hpp"
 #include "mesh_data.hpp"
 #include "platform/buffer.hpp"
 #include "platform/vertex_array.hpp"
-#include "vertex.hpp"
 
 class Mesh final {
 public:
-  [[nodiscard]] static std::optional<Mesh> Create(std::span<const Vertex> vertices, std::span<const u32> indices);
   [[nodiscard]] static std::optional<Mesh> Create(const MeshData &mesh_data);
 
   void Draw() const;

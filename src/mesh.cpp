@@ -18,7 +18,10 @@ using platform::Buffer;
 using platform::Renderer;
 using platform::VertexArray;
 
-std::optional<Mesh> Mesh::Create(std::span<const Vertex> vertices, std::span<const u32> indices) {
+std::optional<Mesh> Mesh::Create(const MeshData &mesh_data) {
+  const std::span<const Vertex> vertices{mesh_data.vertices};
+  const std::span<const u32> indices{mesh_data.indices};
+
   if (vertices.empty() || indices.empty()) {
     spdlog::error("Mesh: vertices and indices must not be empty.");
     return std::nullopt;
@@ -65,8 +68,6 @@ std::optional<Mesh> Mesh::Create(std::span<const Vertex> vertices, std::span<con
       static_cast<i32>(indices.size()),
   }};
 }
-
-std::optional<Mesh> Mesh::Create(const MeshData &mesh_data) { return Create(mesh_data.vertices, mesh_data.indices); }
 
 void Mesh::Draw() const {
   Renderer::DrawIndexed(m_vertex_array, Renderer::PrimitiveType::Triangles, Renderer::IndexType::U32, m_index_count);
