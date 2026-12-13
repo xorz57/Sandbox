@@ -5,7 +5,12 @@
 #include "core/types.hpp"
 
 struct DirectionalLight final {
-  glm::vec3 direction{}; // 12 Bytes
-  glm::vec3 color{};     // 12 Bytes
-  f32 intensity{};       // 4 Bytes
+  alignas(16) glm::vec3 direction{};
+  alignas(16) glm::vec3 color{};
+  f32 intensity{};
 };
+
+static_assert(sizeof(DirectionalLight) == 32);
+static_assert(offsetof(DirectionalLight, direction) == 0);
+static_assert(offsetof(DirectionalLight, color) == 16);
+static_assert(offsetof(DirectionalLight, intensity) == 28);

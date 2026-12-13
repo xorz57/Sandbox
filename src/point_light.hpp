@@ -7,9 +7,9 @@
 #include "core/types.hpp"
 
 struct PointLight final {
-  glm::vec3 position{};
+  alignas(16) glm::vec3 position{};
   f32 range{};
-  glm::vec3 color{};
+  alignas(16) glm::vec3 color{};
   f32 intensity{};
 };
 
