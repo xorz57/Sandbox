@@ -69,7 +69,7 @@ std::optional<Context> Context::Create(const std::optional<Window> &window) {
   return std::optional<Context>{Context{handle}};
 }
 
-void Context::SetVSync(VSyncMode mode) {
+void Context::SetVSyncMode(VSyncMode mode) {
   if (SDL_GL_SetSwapInterval(ToSwapInterval(mode))) {
     return;
   }

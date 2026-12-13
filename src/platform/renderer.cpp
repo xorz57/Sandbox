@@ -62,8 +62,8 @@ void Renderer::SetMultisampling(bool enabled) { SetCapability(GL_MULTISAMPLE, en
 
 void Renderer::SetFaceCulling(bool enabled) { SetCapability(GL_CULL_FACE, enabled); }
 
-void Renderer::SetFaceCullingMode(FaceCullingMode face_culling_mode) {
-  switch (face_culling_mode) {
+void Renderer::SetFaceCullingMode(FaceCullingMode mode) {
+  switch (mode) {
     using enum FaceCullingMode;
   case Front:
     glCullFace(GL_FRONT);

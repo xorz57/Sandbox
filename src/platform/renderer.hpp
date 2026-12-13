@@ -45,7 +45,7 @@ public:
 
   static void SetFaceCulling(bool enabled);
 
-  static void SetFaceCullingMode(FaceCullingMode face_culling_mode);
+  static void SetFaceCullingMode(FaceCullingMode mode);
 
   static void SetWinding(Winding winding);
 

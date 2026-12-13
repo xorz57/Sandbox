@@ -27,7 +27,7 @@ public:
 
   [[nodiscard]] static std::optional<Context> Create(const std::optional<Window> &window);
 
-  static void SetVSync(VSyncMode mode);
+  static void SetVSyncMode(VSyncMode mode);
 
   static void SwapBuffers(const std::optional<Window> &window);
 

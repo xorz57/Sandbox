@@ -26,6 +26,7 @@ public:
 
       NormI8x1,  NormI8x2,  NormI8x3,  NormI8x4,
       NormI16x1, NormI16x2, NormI16x3, NormI16x4,
+
       NormU8x1,  NormU8x2,  NormU8x3,  NormU8x4,
       NormU16x1, NormU16x2, NormU16x3, NormU16x4,
     };
