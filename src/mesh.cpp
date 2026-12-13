@@ -65,6 +65,8 @@ std::optional<Mesh> Mesh::Create(std::span<const Vertex> vertices, std::span<con
   }};
 }
 
+std::optional<Mesh> Mesh::Create(const MeshData &mesh_data) { return Create(mesh_data.vertices, mesh_data.indices); }
+
 void Mesh::Draw() const {
   Renderer::DrawIndexed(m_vertex_array, Renderer::PrimitiveType::Triangles, Renderer::IndexType::U32, m_index_count);
 }

@@ -19,7 +19,6 @@
 #include "core/types.hpp"
 #include "directional_light.hpp"
 #include "mesh.hpp"
-#include "mesh_data.hpp"
 #include "platform/context.hpp"
 #include "platform/program.hpp"
 #include "platform/renderer.hpp"
@@ -66,14 +65,12 @@ int main() {
 
   Renderer::SetMultisampling(true);
 
-  const MeshData cube_mesh_data{primitives::MakeCube()};
-  auto cube_mesh{Mesh::Create(cube_mesh_data.vertices, cube_mesh_data.indices)};
+  auto cube_mesh{Mesh::Create(primitives::MakeCube())};
   if (!cube_mesh) {
     return EXIT_FAILURE;
   }
 
-  const MeshData plane_mesh_data{primitives::MakePlane()};
-  auto plane_mesh{Mesh::Create(plane_mesh_data.vertices, plane_mesh_data.indices)};
+  auto plane_mesh{Mesh::Create(primitives::MakePlane())};
   if (!plane_mesh) {
     return EXIT_FAILURE;
   }
