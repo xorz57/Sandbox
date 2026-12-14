@@ -1,7 +1,6 @@
 #include "vertex_array.hpp"
 
 #include <glad/gl.h>
-#include <spdlog/spdlog.h>
 
 #include <optional>
 #include <utility>
@@ -29,7 +28,6 @@ std::optional<VertexArray> VertexArray::Create() {
   u32 handle{};
   glCreateVertexArrays(1, &handle);
   if (handle == 0) {
-    SPDLOG_ERROR("VertexArray: failed to create OpenGL vertex array.");
     return std::nullopt;
   }
 

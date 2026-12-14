@@ -6,7 +6,6 @@
 #include <glm/ext/scalar_constants.hpp>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
-#include <spdlog/spdlog.h>
 
 #include <cstdlib>
 #include <filesystem>
@@ -34,14 +33,12 @@ using platform::Window;
 
 int main() {
   if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
-    SPDLOG_ERROR("SDL: failed to initialize: {}.", SDL_GetError());
     return EXIT_FAILURE;
   }
   const auto sdl_guard{ScopeExit{[] { SDL_Quit(); }}};
 
   const char *base_path{SDL_GetBasePath()};
   if (base_path == nullptr) {
-    SPDLOG_ERROR("SDL: failed to get base path: {}.", SDL_GetError());
     return EXIT_FAILURE;
   }
 

@@ -1,7 +1,5 @@
 #include "mesh.hpp"
 
-#include <spdlog/spdlog.h>
-
 #include <cstddef>
 #include <optional>
 #include <span>
@@ -23,12 +21,10 @@ std::optional<Mesh> Mesh::Create(const MeshData &data) {
   const std::span<const u32> indices{data.indices};
 
   if (vertices.empty()) {
-    SPDLOG_ERROR("Mesh: vertices must not be empty.");
     return std::nullopt;
   }
 
   if (indices.empty()) {
-    SPDLOG_ERROR("Mesh: indices must not be empty.");
     return std::nullopt;
   }
 

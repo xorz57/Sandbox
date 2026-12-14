@@ -24,7 +24,6 @@ namespace {
 [[nodiscard]] std::optional<u32> CompileShader(u32 type, const char *source) {
   const u32 handle{glCreateShader(type)};
   if (handle == 0) {
-    SPDLOG_ERROR("Shader: failed to create shader object.");
     return std::nullopt;
   }
   ScopeExit shader_guard{[handle] { glDeleteShader(handle); }};
@@ -44,7 +43,7 @@ namespace {
       info_log.resize(static_cast<usize>(info_log_length) - 1);
     }
 
-    SPDLOG_ERROR("Shader: compilation failed:\n{}", info_log);
+    SPDLOG_ERROR("{}", info_log);
     return std::nullopt;
   }
 
@@ -56,7 +55,6 @@ namespace {
 [[nodiscard]] std::optional<u32> LinkProgram(u32 vs_handle, u32 fs_handle) {
   const u32 handle{glCreateProgram()};
   if (handle == 0) {
-    SPDLOG_ERROR("Program: failed to create program object.");
     return std::nullopt;
   }
   ScopeExit program_guard{[handle] { glDeleteProgram(handle); }};
@@ -80,7 +78,7 @@ namespace {
       info_log.resize(static_cast<usize>(info_log_length) - 1);
     }
 
-    SPDLOG_ERROR("Program: linking failed:\n{}", info_log);
+    SPDLOG_ERROR("{}", info_log);
     return std::nullopt;
   }
 
@@ -92,7 +90,6 @@ namespace {
 [[nodiscard]] std::optional<std::string> ReadFile(const std::filesystem::path &path) {
   const std::ifstream file{path, std::ios::in | std::ios::binary};
   if (!file) {
-    SPDLOG_ERROR("Program: failed to open file '{}'.", path.string());
     return std::nullopt;
   }
 
@@ -235,7 +232,7 @@ i32 Program::GetUniformLocation(std::string_view name) const {
   const auto it{m_uniform_locations.emplace(std::string{name}, -1).first};
   it->second = glGetUniformLocation(m_handle, it->first.c_str());
   if (it->second == -1) {
-    spdlog::warn("Program: uniform '{}' not found.", name);
+    SPDLOG_WARN("Uniform '{}' not found", name);
   }
 
   return it->second;

@@ -3,7 +3,6 @@
 #include <SDL3/SDL_error.h>
 #include <SDL3/SDL_video.h>
 #include <glad/gl.h>
-#include <spdlog/spdlog.h>
 
 #include <optional>
 #include <utility>
@@ -49,14 +48,12 @@ Context &Context::operator=(Context &&other) noexcept {
 std::optional<Context> Context::Create(const Window &window) {
   SDL_GLContext handle{SDL_GL_CreateContext(window.GetHandle())};
   if (handle == nullptr) {
-    SPDLOG_ERROR("Context: failed to create OpenGL context: {}.", SDL_GetError());
     return std::nullopt;
   }
   ScopeExit context_guard{[handle] { SDL_GL_DestroyContext(handle); }};
 
   // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
   if (gladLoadGL(reinterpret_cast<GLADloadfunc>(SDL_GL_GetProcAddress)) == 0) {
-    SPDLOG_ERROR("Context: failed to initialize GLAD.");
     return std::nullopt;
   }
 
@@ -65,17 +62,9 @@ std::optional<Context> Context::Create(const Window &window) {
   return std::optional<Context>{Context{handle}};
 }
 
-void Context::SetVSyncMode(VSyncMode mode) {
-  if (SDL_GL_SetSwapInterval(ToSwapInterval(mode))) {
-    return;
-  }
+void Context::SetVSyncMode(VSyncMode mode) { static_cast<void>(SDL_GL_SetSwapInterval(ToSwapInterval(mode))); }
 
-  SPDLOG_ERROR("Context: failed to set vertical synchronization mode: {}.", SDL_GetError());
-}
-
-void Context::SwapBuffers(const Window &window) {
-  SDL_GL_SwapWindow(window.GetHandle());
-}
+void Context::SwapBuffers(const Window &window) { static_cast<void>(SDL_GL_SwapWindow(window.GetHandle())); }
 
 SDL_GLContext Context::GetHandle() const { return m_handle; }
 

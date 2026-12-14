@@ -2,7 +2,6 @@
 
 #include <SDL3/SDL_error.h>
 #include <SDL3/SDL_video.h>
-#include <spdlog/spdlog.h>
 
 #include <array>
 #include <optional>
@@ -43,7 +42,6 @@ std::optional<Window> Window::Create(const char *title, i32 width, i32 height) {
 
   for (const auto &[key, value] : attributes) {
     if (!SDL_GL_SetAttribute(key, value)) {
-      SPDLOG_ERROR("Window: failed to set OpenGL attribute {}: {}.", static_cast<i32>(key), SDL_GetError());
       return std::nullopt;
     }
   }
@@ -52,7 +50,6 @@ std::optional<Window> Window::Create(const char *title, i32 width, i32 height) {
 
   SDL_Window *handle{SDL_CreateWindow(title, width, height, flags)};
   if (handle == nullptr) {
-    SPDLOG_ERROR("Window: failed to create SDL window: {}.", SDL_GetError());
     return std::nullopt;
   }
 
@@ -64,13 +61,7 @@ void Window::Show() {
   SDL_ShowWindow(m_handle);
 }
 
-void Window::SetFullscreen(bool enabled) {
-  if (SDL_SetWindowFullscreen(m_handle, enabled)) {
-    return;
-  }
-
-  SPDLOG_ERROR("Window: failed to set fullscreen: {}.", SDL_GetError());
-}
+void Window::SetFullscreen(bool enabled) { static_cast<void>(SDL_SetWindowFullscreen(m_handle, enabled)); }
 
 std::pair<i32, i32> Window::GetSize() const {
   i32 width{};
