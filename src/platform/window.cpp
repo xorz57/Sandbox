@@ -25,7 +25,7 @@ Window &Window::operator=(Window &&other) noexcept {
   return *this;
 }
 
-std::optional<Window> Window::Create(const char *title, i32 width, i32 height) {
+std::optional<Window> Window::Create(const char *title, i32 w, i32 h) {
   constexpr std::array<std::pair<SDL_GLAttr, i32>, 9> attributes{
       {
           {SDL_GL_CONTEXT_MAJOR_VERSION, 4},
@@ -48,7 +48,7 @@ std::optional<Window> Window::Create(const char *title, i32 width, i32 height) {
 
   const SDL_WindowFlags flags{SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN};
 
-  SDL_Window *handle{SDL_CreateWindow(title, width, height, flags)};
+  SDL_Window *handle{SDL_CreateWindow(title, w, h, flags)};
   if (handle == nullptr) {
     return std::nullopt;
   }
@@ -61,14 +61,12 @@ void Window::Show() {
   SDL_ShowWindow(m_handle);
 }
 
-void Window::SetFullscreen(bool enabled) { static_cast<void>(SDL_SetWindowFullscreen(m_handle, enabled)); }
-
 std::pair<i32, i32> Window::GetSize() const {
-  i32 width{};
-  i32 height{};
-  SDL_GetWindowSizeInPixels(m_handle, &width, &height);
+  i32 w{};
+  i32 h{};
+  SDL_GetWindowSizeInPixels(m_handle, &w, &h);
 
-  return std::pair<i32, i32>{width, height};
+  return std::pair<i32, i32>{w, h};
 }
 
 SDL_Window *Window::GetHandle() const { return m_handle; }

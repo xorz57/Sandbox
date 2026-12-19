@@ -51,7 +51,7 @@ void SetCapability(u32 capability, bool enabled) { enabled ? glEnable(capability
 
 } // namespace
 
-void Renderer::SetViewport(i32 x, i32 y, i32 width, i32 height) { glViewport(x, y, width, height); }
+void Renderer::SetViewport(i32 x, i32 y, i32 w, i32 h) { glViewport(x, y, w, h); }
 
 void Renderer::SetClearColor(const glm::vec4 &color) {
   // NOLINTNEXTLINE(cppcoreguidelines-pro-type-union-access)

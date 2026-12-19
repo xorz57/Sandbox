@@ -37,7 +37,7 @@ public:
     CounterClockwise,
   };
 
-  static void SetViewport(i32 x, i32 y, i32 width, i32 height);
+  static void SetViewport(i32 x, i32 y, i32 w, i32 h);
 
   static void SetClearColor(const glm::vec4 &color);
 

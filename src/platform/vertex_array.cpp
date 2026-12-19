@@ -165,6 +165,18 @@ void VertexArray::SetAttribute(const Attribute &attribute) const {
   case NormI16x4:
     glVertexArrayAttribFormat(m_handle, attribute.location, 4, GL_SHORT, GL_TRUE, attribute.offset);
     break;
+  case NormI32x1:
+    glVertexArrayAttribFormat(m_handle, attribute.location, 1, GL_INT, GL_TRUE, attribute.offset);
+    break;
+  case NormI32x2:
+    glVertexArrayAttribFormat(m_handle, attribute.location, 2, GL_INT, GL_TRUE, attribute.offset);
+    break;
+  case NormI32x3:
+    glVertexArrayAttribFormat(m_handle, attribute.location, 3, GL_INT, GL_TRUE, attribute.offset);
+    break;
+  case NormI32x4:
+    glVertexArrayAttribFormat(m_handle, attribute.location, 4, GL_INT, GL_TRUE, attribute.offset);
+    break;
   case NormU8x1:
     glVertexArrayAttribFormat(m_handle, attribute.location, 1, GL_UNSIGNED_BYTE, GL_TRUE, attribute.offset);
     break;
@@ -188,6 +200,18 @@ void VertexArray::SetAttribute(const Attribute &attribute) const {
     break;
   case NormU16x4:
     glVertexArrayAttribFormat(m_handle, attribute.location, 4, GL_UNSIGNED_SHORT, GL_TRUE, attribute.offset);
+    break;
+  case NormU32x1:
+    glVertexArrayAttribFormat(m_handle, attribute.location, 1, GL_UNSIGNED_INT, GL_TRUE, attribute.offset);
+    break;
+  case NormU32x2:
+    glVertexArrayAttribFormat(m_handle, attribute.location, 2, GL_UNSIGNED_INT, GL_TRUE, attribute.offset);
+    break;
+  case NormU32x3:
+    glVertexArrayAttribFormat(m_handle, attribute.location, 3, GL_UNSIGNED_INT, GL_TRUE, attribute.offset);
+    break;
+  case NormU32x4:
+    glVertexArrayAttribFormat(m_handle, attribute.location, 4, GL_UNSIGNED_INT, GL_TRUE, attribute.offset);
     break;
   }
 

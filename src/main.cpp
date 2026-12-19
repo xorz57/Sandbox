@@ -128,17 +128,17 @@ int main() {
       }
     }
 
-    const auto [width, height]{window->GetSize()};
+    const auto [w, h]{window->GetSize()};
 
     Renderer::SetFaceCulling(true);
     Renderer::SetDepthTesting(true);
     Renderer::SetFramebufferSRGB(true);
 
-    Renderer::SetViewport(0, 0, width, height);
+    Renderer::SetViewport(0, 0, w, h);
     Renderer::SetClearColor({0.0F, 0.0F, 0.0F, 1.0F});
     Renderer::Clear();
 
-    const f32 aspect_ratio{static_cast<f32>(width) / static_cast<f32>(height)};
+    const f32 aspect_ratio{static_cast<f32>(w) / static_cast<f32>(h)};
 
     const glm::mat4 view{camera.ComputeViewMatrix()};
     const glm::mat4 projection{camera.ComputeProjectionMatrix(aspect_ratio)};

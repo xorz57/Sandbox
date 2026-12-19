@@ -98,4 +98,3 @@ MeshData MeshData::Cube() {
 
   return cube;
 }
-
