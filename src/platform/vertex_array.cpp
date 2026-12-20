@@ -221,6 +221,8 @@ void VertexArray::SetAttribute(const Attribute &attribute) const {
 
 void VertexArray::Bind() const { glBindVertexArray(m_handle); }
 
+void VertexArray::Unbind() { glBindVertexArray(0); }
+
 u32 VertexArray::GetHandle() const { return m_handle; }
 
 VertexArray::VertexArray(u32 handle)

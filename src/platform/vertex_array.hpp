@@ -58,6 +58,8 @@ public:
 
   void Bind() const;
 
+  static void Unbind();
+
   [[nodiscard]] u32 GetHandle() const;
 
 private:
