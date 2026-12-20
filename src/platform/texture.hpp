@@ -16,13 +16,13 @@ public:
 
   ~Texture();
 
-  Texture(const Texture &) = delete;
-  Texture(Texture &&other) noexcept;
+  Texture(Texture const&) = delete;
+  Texture(Texture&& other) noexcept;
 
-  Texture &operator=(const Texture &) = delete;
-  Texture &operator=(Texture &&other) noexcept;
+  Texture& operator=(Texture const&) = delete;
+  Texture& operator=(Texture&& other) noexcept;
 
-  [[nodiscard]] static std::optional<Texture> Create(const std::filesystem::path &path, ColorSpace color_space);
+  [[nodiscard]] static std::optional<Texture> Create(std::filesystem::path const& path, ColorSpace color_space);
 
   void Bind(u32 unit) const;
 

@@ -9,7 +9,7 @@
 
 class Mesh final {
 public:
-  [[nodiscard]] static std::optional<Mesh> Create(const MeshData &data);
+  [[nodiscard]] static std::optional<Mesh> Create(MeshData const& data);
 
   void Draw() const;
 

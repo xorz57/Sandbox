@@ -53,10 +53,10 @@ MeshData MeshData::Plane() {
 
   for (u32 z{}; z < segments; ++z) {
     for (u32 x{}; x < segments; ++x) {
-      const u32 tl{(z * stride) + x};
-      const u32 tr{tl + 1};
-      const u32 bl{tl + stride};
-      const u32 br{bl + 1};
+      u32 const tl{(z * stride) + x};
+      u32 const tr{tl + 1};
+      u32 const bl{tl + stride};
+      u32 const br{bl + 1};
       plane.indices.insert(plane.indices.end(), {tl, tr, br, br, bl, tl});
     }
   }
@@ -69,21 +69,21 @@ MeshData MeshData::Cube() {
   cube.vertices.reserve(24);
   cube.indices.reserve(36);
 
-  const auto unit = [](u32 axis) {
+  auto const unit = [](u32 axis) {
     return glm::vec3{axis == 0 ? 1.0F : 0.0F, axis == 1 ? 1.0F : 0.0F, axis == 2 ? 1.0F : 0.0F};
   };
 
   for (u32 axis{}; axis < 3; ++axis) {
-    for (const f32 sign : {1.0F, -1.0F}) {
-      const glm::vec3 normal{unit(axis) * sign};
-      const glm::vec3 up{axis == 1 ? unit(2) * -sign : unit(1)};
-      const glm::vec3 right{glm::cross(up, normal)};
+    for (f32 const sign : {1.0F, -1.0F}) {
+      glm::vec3 const normal{unit(axis) * sign};
+      glm::vec3 const up{axis == 1 ? unit(2) * -sign : unit(1)};
+      glm::vec3 const right{glm::cross(up, normal)};
 
-      const auto base{static_cast<u32>(cube.vertices.size())};
+      auto const base{static_cast<u32>(cube.vertices.size())};
       for (u32 y{}; y <= 1; ++y) {
         for (u32 x{}; x <= 1; ++x) {
-          const auto u{static_cast<f32>(x)};
-          const auto v{static_cast<f32>(y)};
+          auto const u{static_cast<f32>(x)};
+          auto const v{static_cast<f32>(y)};
           cube.vertices.push_back({
               .position = (normal * 0.5F) + (right * (u - 0.5F)) + (up * (v - 0.5F)),
               .normal = normal,

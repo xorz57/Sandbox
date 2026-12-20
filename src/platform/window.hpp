@@ -13,13 +13,13 @@ class Window final {
 public:
   ~Window();
 
-  Window(const Window &) = delete;
-  Window(Window &&other) noexcept;
+  Window(Window const&) = delete;
+  Window(Window&& other) noexcept;
 
-  Window &operator=(const Window &) = delete;
-  Window &operator=(Window &&other) noexcept;
+  Window& operator=(Window const&) = delete;
+  Window& operator=(Window&& other) noexcept;
 
-  [[nodiscard]] static std::optional<Window> Create(const char *title, i32 w, i32 h);
+  [[nodiscard]] static std::optional<Window> Create(char const* title, i32 w, i32 h);
 
   void Show();
 
@@ -27,14 +27,14 @@ public:
 
   [[nodiscard]] std::pair<i32, i32> GetSize() const;
 
-  [[nodiscard]] SDL_Window *GetHandle() const;
+  [[nodiscard]] SDL_Window* GetHandle() const;
 
 private:
-  explicit Window(SDL_Window *handle);
+  explicit Window(SDL_Window* handle);
 
   void Reset();
 
-  SDL_Window *m_handle;
+  SDL_Window* m_handle;
 };
 
 } // namespace platform

@@ -12,10 +12,10 @@ namespace platform {
 
 VertexArray::~VertexArray() { Reset(); }
 
-VertexArray::VertexArray(VertexArray &&other) noexcept
+VertexArray::VertexArray(VertexArray&& other) noexcept
     : m_handle{std::exchange(other.m_handle, 0)} {}
 
-VertexArray &VertexArray::operator=(VertexArray &&other) noexcept {
+VertexArray& VertexArray::operator=(VertexArray&& other) noexcept {
   if (this != &other) {
     Reset();
     m_handle = std::exchange(other.m_handle, 0);
@@ -34,15 +34,15 @@ std::optional<VertexArray> VertexArray::Create() {
   return std::optional<VertexArray>{VertexArray{handle}};
 }
 
-void VertexArray::SetVertexBuffer(u32 binding_index, const Buffer &buffer, isize offset, i32 stride) const {
+void VertexArray::SetVertexBuffer(u32 binding_index, Buffer const& buffer, isize offset, i32 stride) const {
   glVertexArrayVertexBuffer(m_handle, binding_index, buffer.GetHandle(), offset, stride);
 }
 
-void VertexArray::SetIndexBuffer(const Buffer &buffer) const {
+void VertexArray::SetIndexBuffer(Buffer const& buffer) const {
   glVertexArrayElementBuffer(m_handle, buffer.GetHandle());
 }
 
-void VertexArray::SetAttribute(const Attribute &attribute) const {
+void VertexArray::SetAttribute(Attribute const& attribute) const {
   switch (attribute.format) {
     using enum VertexArray::Attribute::Format;
   case F16x1:

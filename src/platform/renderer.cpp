@@ -53,7 +53,7 @@ void SetCapability(u32 capability, bool enabled) { enabled ? glEnable(capability
 
 void Renderer::SetViewport(i32 x, i32 y, i32 w, i32 h) { glViewport(x, y, w, h); }
 
-void Renderer::SetClearColor(const glm::vec4 &color) {
+void Renderer::SetClearColor(glm::vec4 const& color) {
   // NOLINTNEXTLINE(cppcoreguidelines-pro-type-union-access)
   glClearColor(color.r, color.g, color.b, color.a);
 }
@@ -97,12 +97,12 @@ void Renderer::SetFramebufferSRGB(bool enabled) { SetCapability(GL_FRAMEBUFFER_S
 
 void Renderer::Clear() { glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); }
 
-void Renderer::DrawIndexed(const VertexArray &vertex_array,
+void Renderer::DrawIndexed(VertexArray const& vertex_array,
                            PrimitiveType primitive_type,
                            IndexType index_type,
                            i32 index_count) {
-  const auto mode{ToGLPrimitiveType(primitive_type)};
-  const auto type{ToGLIndexType(index_type)};
+  auto const mode{ToGLPrimitiveType(primitive_type)};
+  auto const type{ToGLIndexType(index_type)};
 
   vertex_array.Bind();
 

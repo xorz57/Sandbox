@@ -13,11 +13,11 @@ namespace platform {
 
 Buffer::~Buffer() { Reset(); }
 
-Buffer::Buffer(Buffer &&other) noexcept
+Buffer::Buffer(Buffer&& other) noexcept
     : m_handle{std::exchange(other.m_handle, 0)},
       m_size{std::exchange(other.m_size, 0)} {}
 
-Buffer &Buffer::operator=(Buffer &&other) noexcept {
+Buffer& Buffer::operator=(Buffer&& other) noexcept {
   if (this != &other) {
     Reset();
     m_handle = std::exchange(other.m_handle, 0);
@@ -27,7 +27,7 @@ Buffer &Buffer::operator=(Buffer &&other) noexcept {
   return *this;
 }
 
-std::optional<Buffer> Buffer::Create(std::span<const std::byte> data) {
+std::optional<Buffer> Buffer::Create(std::span<std::byte const> data) {
   if (data.empty()) {
     return std::nullopt;
   }

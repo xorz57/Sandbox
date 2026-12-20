@@ -3,8 +3,8 @@
 #include <SDL3/SDL_error.h>
 #include <SDL3/SDL_video.h>
 
-#include <array>
 #include <optional>
+#include <unordered_map>
 #include <utility>
 
 #include "core/types.hpp"
@@ -13,10 +13,10 @@ namespace platform {
 
 Window::~Window() { Reset(); }
 
-Window::Window(Window &&other) noexcept
+Window::Window(Window&& other) noexcept
     : m_handle{std::exchange(other.m_handle, nullptr)} {}
 
-Window &Window::operator=(Window &&other) noexcept {
+Window& Window::operator=(Window&& other) noexcept {
   if (this != &other) {
     Reset();
     m_handle = std::exchange(other.m_handle, nullptr);
@@ -25,30 +25,28 @@ Window &Window::operator=(Window &&other) noexcept {
   return *this;
 }
 
-std::optional<Window> Window::Create(const char *title, i32 w, i32 h) {
-  constexpr std::array<std::pair<SDL_GLAttr, i32>, 9> attributes{
-      {
-          {SDL_GL_CONTEXT_MAJOR_VERSION, 4},
-          {SDL_GL_CONTEXT_MINOR_VERSION, 6},
-          {SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE},
-          {SDL_GL_DOUBLEBUFFER, 1},
-          {SDL_GL_DEPTH_SIZE, 24},
-          {SDL_GL_STENCIL_SIZE, 8},
-          {SDL_GL_MULTISAMPLEBUFFERS, 1},
-          {SDL_GL_MULTISAMPLESAMPLES, 4},
-          {SDL_GL_FRAMEBUFFER_SRGB_CAPABLE, 1},
-      },
+std::optional<Window> Window::Create(char const* title, i32 w, i32 h) {
+  std::unordered_map<SDL_GLAttr, i32> const attributes{
+      {SDL_GL_CONTEXT_MAJOR_VERSION, 4},
+      {SDL_GL_CONTEXT_MINOR_VERSION, 6},
+      {SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE},
+      {SDL_GL_DOUBLEBUFFER, 1},
+      {SDL_GL_DEPTH_SIZE, 24},
+      {SDL_GL_STENCIL_SIZE, 8},
+      {SDL_GL_MULTISAMPLEBUFFERS, 1},
+      {SDL_GL_MULTISAMPLESAMPLES, 4},
+      {SDL_GL_FRAMEBUFFER_SRGB_CAPABLE, 1},
   };
 
-  for (const auto &[key, value] : attributes) {
+  for (auto const& [key, value] : attributes) {
     if (!SDL_GL_SetAttribute(key, value)) {
       return std::nullopt;
     }
   }
 
-  const SDL_WindowFlags flags{SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN};
+  SDL_WindowFlags const flags{SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN};
 
-  SDL_Window *handle{SDL_CreateWindow(title, w, h, flags)};
+  SDL_Window* handle{SDL_CreateWindow(title, w, h, flags)};
   if (handle == nullptr) {
     return std::nullopt;
   }
@@ -70,9 +68,9 @@ std::pair<i32, i32> Window::GetSize() const {
   return std::pair<i32, i32>{w, h};
 }
 
-SDL_Window *Window::GetHandle() const { return m_handle; }
+SDL_Window* Window::GetHandle() const { return m_handle; }
 
-Window::Window(SDL_Window *handle)
+Window::Window(SDL_Window* handle)
     : m_handle{handle} {}
 
 void Window::Reset() {

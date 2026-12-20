@@ -33,10 +33,10 @@ namespace {
 
 Context::~Context() { Reset(); }
 
-Context::Context(Context &&other) noexcept
+Context::Context(Context&& other) noexcept
     : m_handle{std::exchange(other.m_handle, nullptr)} {}
 
-Context &Context::operator=(Context &&other) noexcept {
+Context& Context::operator=(Context&& other) noexcept {
   if (this != &other) {
     Reset();
     m_handle = std::exchange(other.m_handle, nullptr);
@@ -45,7 +45,7 @@ Context &Context::operator=(Context &&other) noexcept {
   return *this;
 }
 
-std::optional<Context> Context::Create(const Window &window) {
+std::optional<Context> Context::Create(Window const& window) {
   SDL_GLContext handle{SDL_GL_CreateContext(window.GetHandle())};
   if (handle == nullptr) {
     return std::nullopt;
@@ -64,7 +64,7 @@ std::optional<Context> Context::Create(const Window &window) {
 
 void Context::SetVSyncMode(VSyncMode mode) { static_cast<void>(SDL_GL_SetSwapInterval(ToSwapInterval(mode))); }
 
-void Context::SwapBuffers(const Window &window) { static_cast<void>(SDL_GL_SwapWindow(window.GetHandle())); }
+void Context::SwapBuffers(Window const& window) { static_cast<void>(SDL_GL_SwapWindow(window.GetHandle())); }
 
 SDL_GLContext Context::GetHandle() const { return m_handle; }
 

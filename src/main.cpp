@@ -35,14 +35,14 @@ int main() {
   if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
     return EXIT_FAILURE;
   }
-  const auto sdl_guard{ScopeExit{[] { SDL_Quit(); }}};
+  auto const sdl_guard{ScopeExit{[] { SDL_Quit(); }}};
 
-  const char *base_path{SDL_GetBasePath()};
+  char const* base_path{SDL_GetBasePath()};
   if (base_path == nullptr) {
     return EXIT_FAILURE;
   }
 
-  const auto assets{std::filesystem::path{base_path} / "assets"};
+  auto const assets{std::filesystem::path{base_path} / "assets"};
 
   auto window{Window::Create("sandbox", 1'280, 720)};
   if (!window) {
@@ -85,9 +85,9 @@ int main() {
     return EXIT_FAILURE;
   }
 
-  const glm::vec3 ambient_light{0.02F, 0.02F, 0.02F};
+  glm::vec3 const ambient_light{0.02F, 0.02F, 0.02F};
 
-  const std::vector<PointLight> point_lights{
+  std::vector<PointLight> const point_lights{
       PointLight{
           .position = {2.0F, 1.0F, 2.0F},
           .range = 8.0F,
@@ -102,7 +102,7 @@ int main() {
       },
   };
 
-  const std::vector<DirectionalLight> directional_lights{
+  std::vector<DirectionalLight> const directional_lights{
       // DirectionalLight{
       //     .direction = {0.0F, -1.0F, 0.0F},
       //     .color = {1.0F, 1.0F, 1.0F},
@@ -115,7 +115,7 @@ int main() {
   bool running{true};
 
   while (running) {
-    const f32 time{static_cast<f32>(SDL_GetTicks()) / SDL_MS_PER_SECOND};
+    f32 const time{static_cast<f32>(SDL_GetTicks()) / SDL_MS_PER_SECOND};
 
     SDL_Event event{};
     while (SDL_PollEvent(&event)) {
@@ -128,7 +128,7 @@ int main() {
       }
     }
 
-    const auto [w, h]{window->GetSize()};
+    auto const [w, h]{window->GetSize()};
 
     Renderer::SetFaceCulling(true);
     Renderer::SetDepthTesting(true);
@@ -138,10 +138,10 @@ int main() {
     Renderer::SetClearColor({0.0F, 0.0F, 0.0F, 1.0F});
     Renderer::Clear();
 
-    const f32 aspect_ratio{static_cast<f32>(w) / static_cast<f32>(h)};
+    f32 const aspect_ratio{static_cast<f32>(w) / static_cast<f32>(h)};
 
-    const glm::mat4 view{camera.ComputeViewMatrix()};
-    const glm::mat4 projection{camera.ComputeProjectionMatrix(aspect_ratio)};
+    glm::mat4 const view{camera.ComputeViewMatrix()};
+    glm::mat4 const projection{camera.ComputeProjectionMatrix(aspect_ratio)};
 
     diffuse_texture->Bind(0);
 
@@ -157,7 +157,7 @@ int main() {
 
     lit_program->SetUniform("u_point_light_count", static_cast<i32>(point_lights.size()));
     for (usize i{}; i < point_lights.size(); ++i) {
-      const std::string light_uniform{"u_point_lights[" + std::to_string(i) + "]."};
+      std::string const light_uniform{"u_point_lights[" + std::to_string(i) + "]."};
       lit_program->SetUniform(light_uniform + "position", point_lights.at(i).position);
       lit_program->SetUniform(light_uniform + "color", point_lights.at(i).color);
       lit_program->SetUniform(light_uniform + "intensity", point_lights.at(i).intensity);
@@ -166,7 +166,7 @@ int main() {
 
     lit_program->SetUniform("u_directional_light_count", static_cast<i32>(directional_lights.size()));
     for (usize i{}; i < directional_lights.size(); ++i) {
-      const std::string light_uniform{"u_directional_lights[" + std::to_string(i) + "]."};
+      std::string const light_uniform{"u_directional_lights[" + std::to_string(i) + "]."};
       lit_program->SetUniform(light_uniform + "direction", directional_lights.at(i).direction);
       lit_program->SetUniform(light_uniform + "color", directional_lights.at(i).color);
       lit_program->SetUniform(light_uniform + "intensity", directional_lights.at(i).intensity);

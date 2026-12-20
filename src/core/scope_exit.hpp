@@ -5,7 +5,7 @@
 #include <utility>
 
 template <typename F>
-  requires std::invocable<F &> && std::is_nothrow_move_constructible_v<F>
+  requires std::invocable<F&> && std::is_nothrow_move_constructible_v<F>
 class [[nodiscard]] ScopeExit {
 public:
   explicit ScopeExit(F f) noexcept
@@ -17,11 +17,11 @@ public:
     }
   }
 
-  ScopeExit(const ScopeExit &) = delete;
-  ScopeExit(ScopeExit &&) = delete;
+  ScopeExit(ScopeExit const&) = delete;
+  ScopeExit(ScopeExit&&) = delete;
 
-  ScopeExit &operator=(const ScopeExit &) = delete;
-  ScopeExit &operator=(ScopeExit &&) = delete;
+  ScopeExit& operator=(ScopeExit const&) = delete;
+  ScopeExit& operator=(ScopeExit&&) = delete;
 
   void Release() noexcept { m_active = false; }
 

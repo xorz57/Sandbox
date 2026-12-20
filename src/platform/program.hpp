@@ -18,33 +18,33 @@ class Program final {
 public:
   ~Program();
 
-  Program(const Program &) = delete;
-  Program(Program &&other) noexcept;
+  Program(Program const&) = delete;
+  Program(Program&& other) noexcept;
 
-  Program &operator=(const Program &) = delete;
-  Program &operator=(Program &&other) noexcept;
+  Program& operator=(Program const&) = delete;
+  Program& operator=(Program&& other) noexcept;
 
-  [[nodiscard]] static std::optional<Program> Create(const char *vs_source, const char *fs_source);
-  [[nodiscard]] static std::optional<Program> Create(const std::filesystem::path &vs_path,
-                                                     const std::filesystem::path &fs_path);
+  [[nodiscard]] static std::optional<Program> Create(char const* vs_source, char const* fs_source);
+  [[nodiscard]] static std::optional<Program> Create(std::filesystem::path const& vs_path,
+                                                     std::filesystem::path const& fs_path);
 
   void Use() const;
 
   void SetUniform(std::string_view name, f32 value) const;
   void SetUniform(std::string_view name, i32 value) const;
   void SetUniform(std::string_view name, u32 value) const;
-  void SetUniform(std::string_view name, const glm::vec2 &value) const;
-  void SetUniform(std::string_view name, const glm::vec3 &value) const;
-  void SetUniform(std::string_view name, const glm::vec4 &value) const;
-  void SetUniform(std::string_view name, const glm::ivec2 &value) const;
-  void SetUniform(std::string_view name, const glm::ivec3 &value) const;
-  void SetUniform(std::string_view name, const glm::ivec4 &value) const;
-  void SetUniform(std::string_view name, const glm::uvec2 &value) const;
-  void SetUniform(std::string_view name, const glm::uvec3 &value) const;
-  void SetUniform(std::string_view name, const glm::uvec4 &value) const;
-  void SetUniform(std::string_view name, const glm::mat2 &value) const;
-  void SetUniform(std::string_view name, const glm::mat3 &value) const;
-  void SetUniform(std::string_view name, const glm::mat4 &value) const;
+  void SetUniform(std::string_view name, glm::vec2 const& value) const;
+  void SetUniform(std::string_view name, glm::vec3 const& value) const;
+  void SetUniform(std::string_view name, glm::vec4 const& value) const;
+  void SetUniform(std::string_view name, glm::ivec2 const& value) const;
+  void SetUniform(std::string_view name, glm::ivec3 const& value) const;
+  void SetUniform(std::string_view name, glm::ivec4 const& value) const;
+  void SetUniform(std::string_view name, glm::uvec2 const& value) const;
+  void SetUniform(std::string_view name, glm::uvec3 const& value) const;
+  void SetUniform(std::string_view name, glm::uvec4 const& value) const;
+  void SetUniform(std::string_view name, glm::mat2 const& value) const;
+  void SetUniform(std::string_view name, glm::mat3 const& value) const;
+  void SetUniform(std::string_view name, glm::mat4 const& value) const;
 
   [[nodiscard]] u32 GetHandle() const;
 

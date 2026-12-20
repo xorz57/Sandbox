@@ -42,19 +42,19 @@ public:
 
   ~VertexArray();
 
-  VertexArray(const VertexArray &) = delete;
-  VertexArray(VertexArray &&other) noexcept;
+  VertexArray(VertexArray const&) = delete;
+  VertexArray(VertexArray&& other) noexcept;
 
-  VertexArray &operator=(const VertexArray &) = delete;
-  VertexArray &operator=(VertexArray &&other) noexcept;
+  VertexArray& operator=(VertexArray const&) = delete;
+  VertexArray& operator=(VertexArray&& other) noexcept;
 
   [[nodiscard]] static std::optional<VertexArray> Create();
 
-  void SetVertexBuffer(u32 binding_index, const Buffer &buffer, isize offset, i32 stride) const;
+  void SetVertexBuffer(u32 binding_index, Buffer const& buffer, isize offset, i32 stride) const;
 
-  void SetIndexBuffer(const Buffer &buffer) const;
+  void SetIndexBuffer(Buffer const& buffer) const;
 
-  void SetAttribute(const Attribute &attribute) const;
+  void SetAttribute(Attribute const& attribute) const;
 
   void Bind() const;
 

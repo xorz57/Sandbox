@@ -19,17 +19,17 @@ public:
 
   ~Context();
 
-  Context(const Context &) = delete;
-  Context(Context &&other) noexcept;
+  Context(Context const&) = delete;
+  Context(Context&& other) noexcept;
 
-  Context &operator=(const Context &) = delete;
-  Context &operator=(Context &&other) noexcept;
+  Context& operator=(Context const&) = delete;
+  Context& operator=(Context&& other) noexcept;
 
-  [[nodiscard]] static std::optional<Context> Create(const Window &window);
+  [[nodiscard]] static std::optional<Context> Create(Window const& window);
 
   static void SetVSyncMode(VSyncMode mode);
 
-  static void SwapBuffers(const Window &window);
+  static void SwapBuffers(Window const& window);
 
   [[nodiscard]] SDL_GLContext GetHandle() const;
 

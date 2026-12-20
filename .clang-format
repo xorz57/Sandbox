@@ -2,6 +2,9 @@
 BasedOnStyle: LLVM
 Language: Cpp
 ColumnLimit: 120
+DerivePointerAlignment: false
+PointerAlignment: Left
+QualifierAlignment: Right
 BinPackParameters: OnePerLine
 BinPackArguments: false
 BreakTemplateDeclarations: Yes

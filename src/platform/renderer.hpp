@@ -39,7 +39,7 @@ public:
 
   static void SetViewport(i32 x, i32 y, i32 w, i32 h);
 
-  static void SetClearColor(const glm::vec4 &color);
+  static void SetClearColor(glm::vec4 const& color);
 
   static void SetMultisampling(bool enabled);
 
@@ -58,7 +58,7 @@ public:
   static void Clear();
 
   static void
-  DrawIndexed(const VertexArray &vertex_array, PrimitiveType primitive_type, IndexType index_type, i32 index_count);
+  DrawIndexed(VertexArray const& vertex_array, PrimitiveType primitive_type, IndexType index_type, i32 index_count);
 };
 
 } // namespace platform

@@ -24,10 +24,10 @@ struct PixelFormat {
 
 Texture::~Texture() { Reset(); }
 
-Texture::Texture(Texture &&other) noexcept
+Texture::Texture(Texture&& other) noexcept
     : m_handle{std::exchange(other.m_handle, 0)} {}
 
-Texture &Texture::operator=(Texture &&other) noexcept {
+Texture& Texture::operator=(Texture&& other) noexcept {
   if (this != &other) {
     Reset();
     m_handle = std::exchange(other.m_handle, 0);
@@ -36,13 +36,13 @@ Texture &Texture::operator=(Texture &&other) noexcept {
   return *this;
 }
 
-std::optional<Texture> Texture::Create(const std::filesystem::path &path, ColorSpace color_space) {
+std::optional<Texture> Texture::Create(std::filesystem::path const& path, ColorSpace color_space) {
   stbi_set_flip_vertically_on_load(1);
 
   i32 w{};
   i32 h{};
   i32 channel_count{};
-  stbi_uc *pixels{stbi_load(path.string().c_str(), &w, &h, &channel_count, 0)};
+  stbi_uc* pixels{stbi_load(path.string().c_str(), &w, &h, &channel_count, 0)};
   if (pixels == nullptr) {
     return std::nullopt;
   }
@@ -56,7 +56,7 @@ std::optional<Texture> Texture::Create(const std::filesystem::path &path, ColorS
 
   PixelFormat pixel_format{};
 
-  const bool srgb{color_space == ColorSpace::SRGB};
+  bool const srgb{color_space == ColorSpace::SRGB};
 
   switch (channel_count) {
   case 1:
