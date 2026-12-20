@@ -53,13 +53,14 @@ std::optional<Window> Window::Create(const char *title, i32 w, i32 h) {
     return std::nullopt;
   }
 
+  SDL_SetWindowPosition(handle, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+
   return std::optional<Window>{Window{handle}};
 }
 
-void Window::Show() {
-  SDL_SetWindowPosition(m_handle, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
-  SDL_ShowWindow(m_handle);
-}
+void Window::Show() { SDL_ShowWindow(m_handle); }
+
+void Window::Hide() { SDL_HideWindow(m_handle); }
 
 std::pair<i32, i32> Window::GetSize() const {
   i32 w{};

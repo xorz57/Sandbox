@@ -23,6 +23,8 @@ public:
 
   void Show();
 
+  void Hide();
+
   [[nodiscard]] std::pair<i32, i32> GetSize() const;
 
   [[nodiscard]] SDL_Window *GetHandle() const;
