@@ -8,28 +8,9 @@
 #include <utility>
 
 #include "core/scope_exit.hpp"
-#include "core/types.hpp"
 #include "platform/window.hpp"
 
 namespace platform {
-
-namespace {
-
-[[nodiscard]] i32 ToSwapInterval(Context::VSyncMode mode) {
-  switch (mode) {
-    using enum Context::VSyncMode;
-  case Disabled:
-    return 0;
-  case Enabled:
-    return 1;
-  case Adaptive:
-    return -1;
-  }
-
-  std::unreachable();
-}
-
-} // namespace
 
 Context::~Context() { Reset(); }
 
@@ -62,7 +43,7 @@ std::optional<Context> Context::Create(Window const& window) {
   return std::optional<Context>{Context{handle}};
 }
 
-void Context::SetVSyncMode(VSyncMode mode) { static_cast<void>(SDL_GL_SetSwapInterval(ToSwapInterval(mode))); }
+bool Context::SetVSyncEnabled(bool enabled) { return SDL_GL_SetSwapInterval(enabled ? 1 : 0); }
 
 void Context::SwapBuffers(Window const& window) { static_cast<void>(SDL_GL_SwapWindow(window.GetHandle())); }
 

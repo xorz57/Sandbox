@@ -54,7 +54,9 @@ int main() {
     return EXIT_FAILURE;
   }
 
-  Context::SetVSyncMode(Context::VSyncMode::Enabled);
+  if (!Context::SetVSyncEnabled(true)) {
+    return EXIT_FAILURE;
+  }
 
   window->Show();
 

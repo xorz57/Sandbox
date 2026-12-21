@@ -11,12 +11,6 @@ namespace platform {
 
 class Context final {
 public:
-  enum class VSyncMode : u8 {
-    Disabled,
-    Enabled,
-    Adaptive,
-  };
-
   ~Context();
 
   Context(Context const&) = delete;
@@ -27,7 +21,7 @@ public:
 
   [[nodiscard]] static std::optional<Context> Create(Window const& window);
 
-  static void SetVSyncMode(VSyncMode mode);
+  [[nodiscard]] static bool SetVSyncEnabled(bool enabled);
 
   static void SwapBuffers(Window const& window);
 
