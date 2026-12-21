@@ -49,7 +49,7 @@ int main() {
     return EXIT_FAILURE;
   }
 
-  auto context{Context::Create(*window)};
+  auto const context{Context::Create(*window)};
   if (!context) {
     return EXIT_FAILURE;
   }
@@ -62,27 +62,27 @@ int main() {
 
   Renderer::SetMultisamplingEnabled(true);
 
-  auto cube_mesh{Mesh::Create(MeshData::Cube())};
+  auto const cube_mesh{Mesh::Create(MeshData::Cube())};
   if (!cube_mesh) {
     return EXIT_FAILURE;
   }
 
-  auto plane_mesh{Mesh::Create(MeshData::Plane())};
+  auto const plane_mesh{Mesh::Create(MeshData::Plane())};
   if (!plane_mesh) {
     return EXIT_FAILURE;
   }
 
-  auto diffuse_texture{Texture::Create(assets / "textures/checkerboard.png", Texture::ColorSpace::SRGB)};
+  auto const diffuse_texture{Texture::Create(assets / "textures/checkerboard.png", Texture::ColorSpace::SRGB)};
   if (!diffuse_texture) {
     return EXIT_FAILURE;
   }
 
-  auto lit_program{Program::Create(assets / "shaders/lit.vert.glsl", assets / "shaders/lit.frag.glsl")};
+  auto const lit_program{Program::Create(assets / "shaders/lit.vert.glsl", assets / "shaders/lit.frag.glsl")};
   if (!lit_program) {
     return EXIT_FAILURE;
   }
 
-  auto unlit_program{Program::Create(assets / "shaders/unlit.vert.glsl", assets / "shaders/unlit.frag.glsl")};
+  auto const unlit_program{Program::Create(assets / "shaders/unlit.vert.glsl", assets / "shaders/unlit.frag.glsl")};
   if (!unlit_program) {
     return EXIT_FAILURE;
   }
@@ -130,11 +130,11 @@ int main() {
       }
     }
 
-    auto const [w, h]{window->GetSize()};
-
     Renderer::SetFaceCullingEnabled(true);
     Renderer::SetDepthTestingEnabled(true);
     Renderer::SetFramebufferSRGBEnabled(true);
+
+    auto const [w, h]{window->GetSize()};
 
     Renderer::SetViewport(0, 0, w, h);
     Renderer::SetClearColor({0.0F, 0.0F, 0.0F, 1.0F});
@@ -148,6 +148,7 @@ int main() {
     diffuse_texture->Bind(0);
 
     lit_program->Use();
+
     lit_program->SetUniform("u_projection", projection);
     lit_program->SetUniform("u_view", view);
 
