@@ -64,7 +64,7 @@ std::optional<Context> Context::Create(Window const& window) {
 
 void Context::SetVSyncMode(VSyncMode mode) { static_cast<void>(SDL_GL_SetSwapInterval(ToSwapInterval(mode))); }
 
-void Context::SwapBuffers(Window const& window) { static_cast<void>(SDL_GL_SwapWindow(window.GetHandle())); }
+void Context::SwapWindow(Window const& window) { static_cast<void>(SDL_GL_SwapWindow(window.GetHandle())); }
 
 SDL_GLContext Context::GetHandle() const { return m_handle; }
 

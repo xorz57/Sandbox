@@ -29,7 +29,7 @@ public:
 
   static void SetVSyncMode(VSyncMode mode);
 
-  static void SwapBuffers(Window const& window);
+  static void SwapWindow(Window const& window);
 
   [[nodiscard]] SDL_GLContext GetHandle() const;
 

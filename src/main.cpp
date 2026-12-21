@@ -203,7 +203,7 @@ int main() {
       cube_mesh->Draw();
     }
 
-    Context::SwapBuffers(*window);
+    Context::SwapWindow(*window);
   }
 
   return EXIT_SUCCESS;
