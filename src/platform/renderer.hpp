@@ -41,19 +41,19 @@ public:
 
   static void SetClearColor(glm::vec4 const& color);
 
-  static void SetMultisampling(bool enabled);
+  static void SetMultisamplingEnabled(bool enabled);
 
-  static void SetFaceCulling(bool enabled);
+  static void SetFaceCullingEnabled(bool enabled);
 
   static void SetFaceCullingMode(FaceCullingMode mode);
 
   static void SetWinding(Winding winding);
 
-  static void SetWireframe(bool enabled);
+  static void SetWireframeEnabled(bool enabled);
 
-  static void SetDepthTesting(bool enabled);
+  static void SetDepthTestingEnabled(bool enabled);
 
-  static void SetFramebufferSRGB(bool enabled);
+  static void SetFramebufferSRGBEnabled(bool enabled);
 
   static void Clear();
 

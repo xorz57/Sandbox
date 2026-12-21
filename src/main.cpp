@@ -60,7 +60,7 @@ int main() {
 
   window->Show();
 
-  Renderer::SetMultisampling(true);
+  Renderer::SetMultisamplingEnabled(true);
 
   auto cube_mesh{Mesh::Create(MeshData::Cube())};
   if (!cube_mesh) {
@@ -132,9 +132,9 @@ int main() {
 
     auto const [w, h]{window->GetSize()};
 
-    Renderer::SetFaceCulling(true);
-    Renderer::SetDepthTesting(true);
-    Renderer::SetFramebufferSRGB(true);
+    Renderer::SetFaceCullingEnabled(true);
+    Renderer::SetDepthTestingEnabled(true);
+    Renderer::SetFramebufferSRGBEnabled(true);
 
     Renderer::SetViewport(0, 0, w, h);
     Renderer::SetClearColor({0.0F, 0.0F, 0.0F, 1.0F});

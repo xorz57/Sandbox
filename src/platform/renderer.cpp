@@ -58,9 +58,9 @@ void Renderer::SetClearColor(glm::vec4 const& color) {
   glClearColor(color.r, color.g, color.b, color.a);
 }
 
-void Renderer::SetMultisampling(bool enabled) { SetCapability(GL_MULTISAMPLE, enabled); }
+void Renderer::SetMultisamplingEnabled(bool enabled) { SetCapability(GL_MULTISAMPLE, enabled); }
 
-void Renderer::SetFaceCulling(bool enabled) { SetCapability(GL_CULL_FACE, enabled); }
+void Renderer::SetFaceCullingEnabled(bool enabled) { SetCapability(GL_CULL_FACE, enabled); }
 
 void Renderer::SetFaceCullingMode(FaceCullingMode mode) {
   switch (mode) {
@@ -89,11 +89,13 @@ void Renderer::SetWinding(Winding winding) {
   }
 }
 
-void Renderer::SetWireframe(bool enabled) { glPolygonMode(GL_FRONT_AND_BACK, enabled ? GL_LINE : GL_FILL); }
+void Renderer::SetWireframeEnabled(bool enabled) {
+  glPolygonMode(GL_FRONT_AND_BACK, enabled ? GL_LINE : GL_FILL);
+}
 
-void Renderer::SetDepthTesting(bool enabled) { SetCapability(GL_DEPTH_TEST, enabled); }
+void Renderer::SetDepthTestingEnabled(bool enabled) { SetCapability(GL_DEPTH_TEST, enabled); }
 
-void Renderer::SetFramebufferSRGB(bool enabled) { SetCapability(GL_FRAMEBUFFER_SRGB, enabled); }
+void Renderer::SetFramebufferSRGBEnabled(bool enabled) { SetCapability(GL_FRAMEBUFFER_SRGB, enabled); }
 
 void Renderer::Clear() { glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); }
 
