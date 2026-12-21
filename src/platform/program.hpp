@@ -24,7 +24,6 @@ public:
   Program& operator=(Program const&) = delete;
   Program& operator=(Program&& other) noexcept;
 
-  [[nodiscard]] static std::optional<Program> Create(char const* vs_source, char const* fs_source);
   [[nodiscard]] static std::optional<Program> Create(std::filesystem::path const& vs_path,
                                                      std::filesystem::path const& fs_path);
 

@@ -117,27 +117,6 @@ Program& Program::operator=(Program&& other) noexcept {
   return *this;
 }
 
-std::optional<Program> Program::Create(char const* vs_source, char const* fs_source) {
-  auto const vs_handle{CompileShader(GL_VERTEX_SHADER, vs_source)};
-  if (!vs_handle) {
-    return std::nullopt;
-  }
-  ScopeExit vs_guard{[&vs_handle] { glDeleteShader(*vs_handle); }};
-
-  auto const fs_handle{CompileShader(GL_FRAGMENT_SHADER, fs_source)};
-  if (!fs_handle) {
-    return std::nullopt;
-  }
-  ScopeExit fs_guard{[&fs_handle] { glDeleteShader(*fs_handle); }};
-
-  auto const handle{LinkProgram(*vs_handle, *fs_handle)};
-  if (!handle) {
-    return std::nullopt;
-  }
-
-  return std::optional<Program>{Program{*handle}};
-}
-
 std::optional<Program> Program::Create(std::filesystem::path const& vs_path, std::filesystem::path const& fs_path) {
   auto const vs_source{ReadFile(vs_path)};
   if (!vs_source) {
@@ -149,12 +128,24 @@ std::optional<Program> Program::Create(std::filesystem::path const& vs_path, std
     return std::nullopt;
   }
 
-  auto program{Create(vs_source->c_str(), fs_source->c_str())};
-  if (!program) {
+  auto const vs_handle{CompileShader(GL_VERTEX_SHADER, vs_source->c_str())};
+  if (!vs_handle) {
+    return std::nullopt;
+  }
+  ScopeExit vs_guard{[&vs_handle] { glDeleteShader(*vs_handle); }};
+
+  auto const fs_handle{CompileShader(GL_FRAGMENT_SHADER, fs_source->c_str())};
+  if (!fs_handle) {
+    return std::nullopt;
+  }
+  ScopeExit fs_guard{[&fs_handle] { glDeleteShader(*fs_handle); }};
+
+  auto const handle{LinkProgram(*vs_handle, *fs_handle)};
+  if (!handle) {
     return std::nullopt;
   }
 
-  return program;
+  return std::optional<Program>{Program{*handle}};
 }
 
 void Program::Use() const { glUseProgram(m_handle); }
