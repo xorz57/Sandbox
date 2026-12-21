@@ -22,23 +22,23 @@ namespace platform {
 namespace {
 
 [[nodiscard]] std::optional<u32> CompileShader(u32 type, char const* source) {
-  u32 const handle{glCreateShader(type)};
-  if (handle == 0) {
+  u32 const shader{glCreateShader(type)};
+  if (shader == 0) {
     return std::nullopt;
   }
-  ScopeExit shader_guard{[handle] { glDeleteShader(handle); }};
+  ScopeExit shader_guard{[shader] { glDeleteShader(shader); }};
 
-  glShaderSource(handle, 1, &source, nullptr);
+  glShaderSource(shader, 1, &source, nullptr);
 
-  glCompileShader(handle);
+  glCompileShader(shader);
 
   i32 success{};
-  glGetShaderiv(handle, GL_COMPILE_STATUS, &success);
+  glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
   if (success == 0) {
     i32 info_log_length{};
-    glGetShaderiv(handle, GL_INFO_LOG_LENGTH, &info_log_length);
+    glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &info_log_length);
     std::string info_log(static_cast<usize>(info_log_length), '\0');
-    glGetShaderInfoLog(handle, info_log_length, nullptr, info_log.data());
+    glGetShaderInfoLog(shader, info_log_length, nullptr, info_log.data());
     if (info_log_length > 0) {
       info_log.resize(static_cast<usize>(info_log_length) - 1);
     }
@@ -49,31 +49,31 @@ namespace {
 
   shader_guard.Release();
 
-  return std::optional<u32>{handle};
+  return std::optional<u32>{shader};
 }
 
 [[nodiscard]] std::optional<u32> LinkProgram(u32 vs_handle, u32 fs_handle) {
-  u32 const handle{glCreateProgram()};
-  if (handle == 0) {
+  u32 const program{glCreateProgram()};
+  if (program == 0) {
     return std::nullopt;
   }
-  ScopeExit program_guard{[handle] { glDeleteProgram(handle); }};
+  ScopeExit program_guard{[program] { glDeleteProgram(program); }};
 
-  glAttachShader(handle, vs_handle);
-  glAttachShader(handle, fs_handle);
+  glAttachShader(program, vs_handle);
+  glAttachShader(program, fs_handle);
 
-  glLinkProgram(handle);
+  glLinkProgram(program);
 
-  glDetachShader(handle, vs_handle);
-  glDetachShader(handle, fs_handle);
+  glDetachShader(program, vs_handle);
+  glDetachShader(program, fs_handle);
 
   i32 success{};
-  glGetProgramiv(handle, GL_LINK_STATUS, &success);
+  glGetProgramiv(program, GL_LINK_STATUS, &success);
   if (success == 0) {
     i32 info_log_length{};
-    glGetProgramiv(handle, GL_INFO_LOG_LENGTH, &info_log_length);
+    glGetProgramiv(program, GL_INFO_LOG_LENGTH, &info_log_length);
     std::string info_log(static_cast<usize>(info_log_length), '\0');
-    glGetProgramInfoLog(handle, info_log_length, nullptr, info_log.data());
+    glGetProgramInfoLog(program, info_log_length, nullptr, info_log.data());
     if (info_log_length > 0) {
       info_log.resize(static_cast<usize>(info_log_length) - 1);
     }
@@ -84,7 +84,7 @@ namespace {
 
   program_guard.Release();
 
-  return std::optional<u32>{handle};
+  return std::optional<u32>{program};
 }
 
 [[nodiscard]] std::optional<std::string> ReadFile(std::filesystem::path const& path) {
