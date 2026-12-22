@@ -87,19 +87,19 @@ int main() {
     return EXIT_FAILURE;
   }
 
-  glm::vec3 const ambient_light{0.02F, 0.02F, 0.02F};
+  glm::vec3 const ambient_light{0.01F, 0.01F, 0.01F};
 
   std::vector<PointLight> const point_lights{
       PointLight{
           .position = {2.0F, 1.0F, 2.0F},
           .range = 8.0F,
-          .color = {1.0F, 0.0F, 0.0F},
+          .color = {1.0F, 1.0F, 1.0F},
           .intensity = 1.0F,
       },
       PointLight{
           .position = {-2.0F, 1.0F, -2.0F},
           .range = 8.0F,
-          .color = {0.0F, 0.0F, 1.0F},
+          .color = {1.0F, 1.0F, 1.0F},
           .intensity = 1.0F,
       },
   };
