@@ -37,6 +37,19 @@ public:
     CounterClockwise,
   };
 
+  enum class BlendFactor : u8 {
+    Zero,
+    One,
+    SourceColor,
+    OneMinusSourceColor,
+    DestinationColor,
+    OneMinusDestinationColor,
+    SourceAlpha,
+    OneMinusSourceAlpha,
+    DestinationAlpha,
+    OneMinusDestinationAlpha,
+  };
+
   static void SetViewport(i32 x, i32 y, i32 w, i32 h);
 
   static void SetClearColor(glm::vec4 const& color);
@@ -54,6 +67,10 @@ public:
   static void SetDepthTestingEnabled(bool enabled);
 
   static void SetFramebufferSRGBEnabled(bool enabled);
+
+  static void SetBlendingEnabled(bool enabled);
+
+  static void SetBlendFunction(BlendFactor source, BlendFactor destination);
 
   static void Clear();
 

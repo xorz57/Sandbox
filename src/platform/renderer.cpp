@@ -49,6 +49,34 @@ void SetCapability(u32 capability, bool enabled) { enabled ? glEnable(capability
   std::unreachable();
 }
 
+[[nodiscard]] u32 ToGLBlendFactor(Renderer::BlendFactor blend_factor) {
+  switch (blend_factor) {
+    using enum Renderer::BlendFactor;
+  case Zero:
+    return GL_ZERO;
+  case One:
+    return GL_ONE;
+  case SourceColor:
+    return GL_SRC_COLOR;
+  case OneMinusSourceColor:
+    return GL_ONE_MINUS_SRC_COLOR;
+  case DestinationColor:
+    return GL_DST_COLOR;
+  case OneMinusDestinationColor:
+    return GL_ONE_MINUS_DST_COLOR;
+  case SourceAlpha:
+    return GL_SRC_ALPHA;
+  case OneMinusSourceAlpha:
+    return GL_ONE_MINUS_SRC_ALPHA;
+  case DestinationAlpha:
+    return GL_DST_ALPHA;
+  case OneMinusDestinationAlpha:
+    return GL_ONE_MINUS_DST_ALPHA;
+  }
+
+  std::unreachable();
+}
+
 } // namespace
 
 void Renderer::SetViewport(i32 x, i32 y, i32 w, i32 h) { glViewport(x, y, w, h); }
@@ -96,6 +124,12 @@ void Renderer::SetWireframeEnabled(bool enabled) {
 void Renderer::SetDepthTestingEnabled(bool enabled) { SetCapability(GL_DEPTH_TEST, enabled); }
 
 void Renderer::SetFramebufferSRGBEnabled(bool enabled) { SetCapability(GL_FRAMEBUFFER_SRGB, enabled); }
+
+void Renderer::SetBlendingEnabled(bool enabled) { SetCapability(GL_BLEND, enabled); }
+
+void Renderer::SetBlendFunction(BlendFactor source, BlendFactor destination) {
+  glBlendFunc(ToGLBlendFactor(source), ToGLBlendFactor(destination));
+}
 
 void Renderer::Clear() { glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); }
 

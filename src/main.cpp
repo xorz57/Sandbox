@@ -44,7 +44,7 @@ int main() {
 
   auto const assets{std::filesystem::path{base_path} / "assets"};
 
-  auto window{Window::Create("sandbox", 1'280, 720)};
+  auto window{Window::Create("Sandbox", 1'280, 720)};
   if (!window) {
     return EXIT_FAILURE;
   }
