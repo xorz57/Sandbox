@@ -142,15 +142,15 @@ int main() {
 
     f32 const aspect_ratio{static_cast<f32>(w) / static_cast<f32>(h)};
 
-    glm::mat4 const view{camera.ComputeViewMatrix()};
-    glm::mat4 const projection{camera.ComputeProjectionMatrix(aspect_ratio)};
+    glm::mat4 const view_matrix{camera.ComputeViewMatrix()};
+    glm::mat4 const projection_matrix{camera.ComputeProjectionMatrix(aspect_ratio)};
 
     diffuse_texture->Bind(0);
 
     lit_program->Use();
 
-    lit_program->SetUniform("u_projection", projection);
-    lit_program->SetUniform("u_view", view);
+    lit_program->SetUniform("u_projection_matrix", projection_matrix);
+    lit_program->SetUniform("u_view_matrix", view_matrix);
 
     lit_program->SetUniform("u_camera_position", camera.position);
 
@@ -176,32 +176,32 @@ int main() {
     }
 
     {
-      glm::mat4 model{glm::mat4{1.0F}};
-      model = glm::scale(model, {10.0F, 1.0F, 10.0F});
-      lit_program->SetUniform("u_model", model);
-      lit_program->SetUniform("u_normal_matrix", glm::transpose(glm::inverse(glm::mat3{model})));
+      glm::mat4 model_matrix{glm::mat4{1.0F}};
+      model_matrix = glm::scale(model_matrix, {10.0F, 1.0F, 10.0F});
+      lit_program->SetUniform("u_model_matrix", model_matrix);
+      lit_program->SetUniform("u_normal_matrix", glm::transpose(glm::inverse(glm::mat3{model_matrix})));
       plane_mesh->Draw();
     }
 
     {
-      glm::mat4 model{glm::mat4{1.0F}};
-      model = glm::translate(model, {0.0F, 2.0F, 0.0F});
-      model = glm::rotate(model, time, {1.0F, 1.0F, 1.0F});
-      model = glm::scale(model, {1.0F, 1.0F, 1.0F});
-      lit_program->SetUniform("u_model", model);
-      lit_program->SetUniform("u_normal_matrix", glm::transpose(glm::inverse(glm::mat3{model})));
+      glm::mat4 model_matrix{glm::mat4{1.0F}};
+      model_matrix = glm::translate(model_matrix, {0.0F, 2.0F, 0.0F});
+      model_matrix = glm::rotate(model_matrix, time, {1.0F, 1.0F, 1.0F});
+      model_matrix = glm::scale(model_matrix, {1.0F, 1.0F, 1.0F});
+      lit_program->SetUniform("u_model_matrix", model_matrix);
+      lit_program->SetUniform("u_normal_matrix", glm::transpose(glm::inverse(glm::mat3{model_matrix})));
       cube_mesh->Draw();
     }
 
     unlit_program->Use();
 
-    unlit_program->SetUniform("u_projection", projection);
-    unlit_program->SetUniform("u_view", view);
+    unlit_program->SetUniform("u_projection_matrix", projection_matrix);
+    unlit_program->SetUniform("u_view_matrix", view_matrix);
 
     for (usize i{}; i < point_lights.size(); ++i) {
-      glm::mat4 model{glm::mat4{1.0F}};
-      model = glm::translate(model, point_lights.at(i).position);
-      unlit_program->SetUniform("u_model", model);
+      glm::mat4 model_matrix{glm::mat4{1.0F}};
+      model_matrix = glm::translate(model_matrix, point_lights.at(i).position);
+      unlit_program->SetUniform("u_model_matrix", model_matrix);
       unlit_program->SetUniform("u_color", point_lights.at(i).color);
       cube_mesh->Draw();
     }
