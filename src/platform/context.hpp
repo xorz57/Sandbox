@@ -20,6 +20,8 @@ public:
 
   [[nodiscard]] static std::optional<Context> Create(Window const& window);
 
+  void MakeCurrent(Window const& window);
+
   [[nodiscard]] static bool SetVSyncEnabled(bool enabled);
 
   static void SwapBuffers(Window const& window);
