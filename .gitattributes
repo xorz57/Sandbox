@@ -1,2 +1,1 @@
-assets/textures/concrete_floor_worn_001/diffuse.jpg filter=lfs diff=lfs merge=lfs -text
-assets/textures/rusty_metal_03/diffuse.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
