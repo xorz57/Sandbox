@@ -22,7 +22,8 @@ public:
   Texture& operator=(Texture const&) = delete;
   Texture& operator=(Texture&& other) noexcept;
 
-  [[nodiscard]] static std::optional<Texture> Create(std::filesystem::path const& path, ColorSpace color_space);
+  [[nodiscard]] static std::optional<Texture> Create(std::filesystem::path const& path,
+                                                     ColorSpace color_space = Texture::ColorSpace::SRGB);
 
   void Bind(u32 unit) const;
 

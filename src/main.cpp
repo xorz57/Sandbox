@@ -87,8 +87,17 @@ int main() {
     return EXIT_FAILURE;
   }
 
-  auto const diffuse_texture{Texture::Create(assets / "textures/checkerboard.png", Texture::ColorSpace::SRGB)};
-  if (!diffuse_texture) {
+  auto const plane_texture{
+      Texture::Create(assets / "textures/concrete_floor_worn/concrete_floor_worn_diff.jpg"),
+  };
+  if (!plane_texture) {
+    return EXIT_FAILURE;
+  }
+
+  auto const cube_texture{
+      Texture::Create(assets / "textures/rusty_metal/rusty_metal_diff.jpg"),
+  };
+  if (!cube_texture) {
     return EXIT_FAILURE;
   }
 
@@ -160,8 +169,6 @@ int main() {
     glm::mat4 const view_matrix{camera.ComputeViewMatrix()};
     glm::mat4 const projection_matrix{camera.ComputeProjectionMatrix(aspect_ratio)};
 
-    diffuse_texture->Bind(0);
-
     lit_program->Use();
 
     lit_program->SetUniform("u_projection_matrix", projection_matrix);
@@ -199,6 +206,7 @@ int main() {
       glm::mat4 const model_matrix{ComputeModelMatrix(transform)};
       lit_program->SetUniform("u_model_matrix", model_matrix);
       lit_program->SetUniform("u_normal_matrix", ComputeNormalMatrix(model_matrix));
+      plane_texture->Bind(0);
       plane_mesh->Draw();
     }
 
@@ -211,6 +219,7 @@ int main() {
       glm::mat4 const model_matrix{ComputeModelMatrix(transform)};
       lit_program->SetUniform("u_model_matrix", model_matrix);
       lit_program->SetUniform("u_normal_matrix", ComputeNormalMatrix(model_matrix));
+      cube_texture->Bind(0);
       cube_mesh->Draw();
     }
 
