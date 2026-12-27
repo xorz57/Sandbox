@@ -90,12 +90,12 @@ int main() {
     return EXIT_FAILURE;
   }
 
-  auto const plane_texture{Texture::Create(assets / "textures/concrete_floor_worn_001/diffuse.jpg")};
+  auto const plane_texture{Texture::Create(assets / "textures/oak_veneer_01/diffuse.jpg")};
   if (!plane_texture) {
     return EXIT_FAILURE;
   }
 
-  auto const cube_texture{Texture::Create(assets / "textures/rusty_metal_03/diffuse.jpg")};
+  auto const cube_texture{Texture::Create(assets / "textures/metal_plate_02/diffuse.jpg")};
   if (!cube_texture) {
     return EXIT_FAILURE;
   }
