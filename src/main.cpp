@@ -77,6 +77,9 @@ int main() {
 
   Renderer::SetMultisamplingEnabled(true);
 
+  Renderer::SetBlendingEnabled(true);
+  Renderer::SetBlendFunction(Renderer::BlendFactor::SourceAlpha, Renderer::BlendFactor::OneMinusSourceAlpha);
+
   auto const cube_mesh{Mesh::Create(MeshData::Cube())};
   if (!cube_mesh) {
     return EXIT_FAILURE;
