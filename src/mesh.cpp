@@ -28,12 +28,12 @@ std::optional<Mesh> Mesh::Create(MeshData const& data) {
     return std::nullopt;
   }
 
-  auto vertex_buffer{Buffer::Create(vertices)};
+  auto vertex_buffer{Buffer::Create(std::as_bytes(vertices))};
   if (!vertex_buffer) {
     return std::nullopt;
   }
 
-  auto index_buffer{Buffer::Create(indices)};
+  auto index_buffer{Buffer::Create(std::as_bytes(indices))};
   if (!index_buffer) {
     return std::nullopt;
   }
