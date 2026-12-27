@@ -24,6 +24,21 @@
 #include "platform/texture.hpp"
 #include "platform/window.hpp"
 #include "point_light.hpp"
+#include "transform.hpp"
+
+namespace {
+
+glm::mat4 ComputeModelMatrix(Transform const& transform) {
+  glm::mat4 matrix{glm::translate(glm::mat4{1.0F}, transform.position)};
+  matrix *= glm::mat4_cast(glm::normalize(transform.rotation));
+  return glm::scale(matrix, transform.scale);
+}
+
+glm::mat3 ComputeNormalMatrix(glm::mat4 const& model_matrix) {
+  return glm::transpose(glm::inverse(glm::mat3{model_matrix}));
+}
+
+} // namespace
 
 using platform::Context;
 using platform::Program;
@@ -176,20 +191,26 @@ int main() {
     }
 
     {
-      glm::mat4 model_matrix{glm::mat4{1.0F}};
-      model_matrix = glm::scale(model_matrix, {10.0F, 1.0F, 10.0F});
+      Transform const transform{
+          .position = {},
+          .rotation = {1.0F, 0.0F, 0.0F, 0.0F},
+          .scale = {10.0F, 1.0F, 10.0F},
+      };
+      glm::mat4 const model_matrix{ComputeModelMatrix(transform)};
       lit_program->SetUniform("u_model_matrix", model_matrix);
-      lit_program->SetUniform("u_normal_matrix", glm::transpose(glm::inverse(glm::mat3{model_matrix})));
+      lit_program->SetUniform("u_normal_matrix", ComputeNormalMatrix(model_matrix));
       plane_mesh->Draw();
     }
 
     {
-      glm::mat4 model_matrix{glm::mat4{1.0F}};
-      model_matrix = glm::translate(model_matrix, {0.0F, 2.0F, 0.0F});
-      model_matrix = glm::rotate(model_matrix, time, {1.0F, 1.0F, 1.0F});
-      model_matrix = glm::scale(model_matrix, {1.0F, 1.0F, 1.0F});
+      Transform const transform{
+          .position = {0.0F, 2.0F, 0.0F},
+          .rotation = glm::angleAxis(time, glm::normalize(glm::vec3{1.0F, 1.0F, 1.0F})),
+          .scale = {1.0F, 1.0F, 1.0F},
+      };
+      glm::mat4 const model_matrix{ComputeModelMatrix(transform)};
       lit_program->SetUniform("u_model_matrix", model_matrix);
-      lit_program->SetUniform("u_normal_matrix", glm::transpose(glm::inverse(glm::mat3{model_matrix})));
+      lit_program->SetUniform("u_normal_matrix", ComputeNormalMatrix(model_matrix));
       cube_mesh->Draw();
     }
 
@@ -199,9 +220,10 @@ int main() {
     unlit_program->SetUniform("u_view_matrix", view_matrix);
 
     for (usize i{}; i < point_lights.size(); ++i) {
-      glm::mat4 model_matrix{glm::mat4{1.0F}};
-      model_matrix = glm::translate(model_matrix, point_lights.at(i).position);
-      unlit_program->SetUniform("u_model_matrix", model_matrix);
+      Transform const transform{
+          .position = point_lights.at(i).position,
+      };
+      unlit_program->SetUniform("u_model_matrix", ComputeModelMatrix(transform));
       unlit_program->SetUniform("u_color", point_lights.at(i).color);
       cube_mesh->Draw();
     }
