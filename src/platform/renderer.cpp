@@ -117,9 +117,7 @@ void Renderer::SetWinding(Winding winding) {
   }
 }
 
-void Renderer::SetWireframeEnabled(bool enabled) {
-  glPolygonMode(GL_FRONT_AND_BACK, enabled ? GL_LINE : GL_FILL);
-}
+void Renderer::SetWireframeEnabled(bool enabled) { glPolygonMode(GL_FRONT_AND_BACK, enabled ? GL_LINE : GL_FILL); }
 
 void Renderer::SetDepthTestingEnabled(bool enabled) { SetCapability(GL_DEPTH_TEST, enabled); }
 
