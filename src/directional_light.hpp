@@ -2,6 +2,8 @@
 
 #include <glm/glm.hpp>
 
+#include <cstddef>
+
 #include "core/types.hpp"
 
 struct DirectionalLight final {
