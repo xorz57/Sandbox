@@ -134,7 +134,10 @@ int main() {
       // },
   };
 
-  Camera camera{.position = {0.0F, 2.0F, 8.0F}};
+  Camera camera{
+      .position = {0.0F, 4.0F, 6.0F},
+      .orientation = glm::angleAxis(glm::radians(-30.0F), glm::vec3{1.0F, 0.0F, 0.0F}),
+  };
 
   bool running{true};
 
