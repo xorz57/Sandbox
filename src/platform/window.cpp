@@ -44,7 +44,7 @@ std::optional<Window> Window::Create(char const* title, i32 w, i32 h) {
     }
   }
 
-  SDL_WindowFlags constexpr flags{SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN};
+  constexpr SDL_WindowFlags flags{SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN};
 
   SDL_Window* handle{SDL_CreateWindow(title, w, h, flags)};
   if (handle == nullptr) {
