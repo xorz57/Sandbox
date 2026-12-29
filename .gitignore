@@ -1,6 +1,10 @@
+# VSCode
+/.cache/
 /build/
+
+# CLion
+/.idea/
 /cmake-build-*/
 
-/.cache/
-
+# ImGui
 /imgui.ini
