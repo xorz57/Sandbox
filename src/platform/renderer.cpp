@@ -13,7 +13,7 @@ namespace {
 
 void SetCapability(u32 capability, bool enabled) { enabled ? glEnable(capability) : glDisable(capability); }
 
-[[nodiscard]] u32 ToGLPrimitiveType(Renderer::PrimitiveType primitive_type) {
+[[nodiscard]] u32 ToGLPrimitiveType(Renderer::PrimitiveType const primitive_type) {
   switch (primitive_type) {
     using enum Renderer::PrimitiveType;
   case Points:

@@ -36,7 +36,7 @@ Texture& Texture::operator=(Texture&& other) noexcept {
   return *this;
 }
 
-std::optional<Texture> Texture::Create(std::filesystem::path const& path, ColorSpace color_space) {
+std::optional<Texture> Texture::Create(std::filesystem::path const& path, ColorSpace const color_space) {
   stbi_set_flip_vertically_on_load(1);
 
   i32 w{};

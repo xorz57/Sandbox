@@ -20,7 +20,7 @@ public:
 
   [[nodiscard]] static std::optional<Context> Create(Window const& window);
 
-  void MakeCurrent(Window const& window);
+  void MakeCurrent(Window const& window) const;
 
   [[nodiscard]] static bool SetVSyncEnabled(bool enabled);
 

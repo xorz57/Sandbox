@@ -21,9 +21,9 @@ public:
 
   [[nodiscard]] static std::optional<Window> Create(char const* title, i32 w, i32 h);
 
-  void Show();
+  void Show() const;
 
-  void Hide();
+  void Hide() const;
 
   [[nodiscard]] std::pair<i32, i32> GetSize() const;
 

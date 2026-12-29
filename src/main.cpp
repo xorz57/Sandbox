@@ -199,7 +199,7 @@ int main() {
     }
 
     {
-      Transform const transform{
+      constexpr Transform transform{
           .position = {},
           .rotation = {1.0F, 0.0F, 0.0F, 0.0F},
           .scale = {10.0F, 1.0F, 10.0F},

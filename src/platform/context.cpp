@@ -1,6 +1,5 @@
 #include "context.hpp"
 
-#include <SDL3/SDL_error.h>
 #include <SDL3/SDL_video.h>
 #include <glad/gl.h>
 
@@ -43,7 +42,7 @@ std::optional<Context> Context::Create(Window const& window) {
   return std::optional<Context>{Context{handle}};
 }
 
-void Context::MakeCurrent(Window const& window) { SDL_GL_MakeCurrent(window.GetHandle(), m_handle); }
+void Context::MakeCurrent(Window const& window) const { SDL_GL_MakeCurrent(window.GetHandle(), m_handle); }
 
 bool Context::SetVSyncEnabled(bool enabled) { return SDL_GL_SetSwapInterval(enabled ? 1 : 0); }
 

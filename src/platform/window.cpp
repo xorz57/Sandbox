@@ -44,7 +44,7 @@ std::optional<Window> Window::Create(char const* title, i32 w, i32 h) {
     }
   }
 
-  SDL_WindowFlags const flags{SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN};
+  SDL_WindowFlags constexpr flags{SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN};
 
   SDL_Window* handle{SDL_CreateWindow(title, w, h, flags)};
   if (handle == nullptr) {
@@ -56,9 +56,9 @@ std::optional<Window> Window::Create(char const* title, i32 w, i32 h) {
   return std::optional<Window>{Window{handle}};
 }
 
-void Window::Show() { SDL_ShowWindow(m_handle); }
+void Window::Show() const { SDL_ShowWindow(m_handle); }
 
-void Window::Hide() { SDL_HideWindow(m_handle); }
+void Window::Hide() const { SDL_HideWindow(m_handle); }
 
 std::pair<i32, i32> Window::GetSize() const {
   i32 w{};
