@@ -1,6 +1,6 @@
 # sandbox
 
-A project built on [SDL3](https://wiki.libsdl.org/SDL3/README-linux#build-dependencies). See that page for required system build dependencies.
+A project built on [SDL3](https://wiki.libsdl.org/SDL3/README-linux#build-dependencies).
 
 <img width="1410" height="878" alt="image" src="https://github.com/user-attachments/assets/82a2803b-2175-4e1c-a592-c52f6374bd2b" />
 
@@ -9,6 +9,9 @@ A project built on [SDL3](https://wiki.libsdl.org/SDL3/README-linux#build-depend
 ## Building
 
 ```sh
+sudo dnf install git-lfs
+git lfs install
+git lfs pull
 git submodule update --init --recursive
 ```
 
