@@ -1,3 +1,6 @@
 /build/
+/cmake-build-*/
 
-imgui.ini
+/.cache/
+
+/imgui.ini
