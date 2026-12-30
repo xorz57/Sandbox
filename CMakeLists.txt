@@ -27,6 +27,7 @@ target_sources(
   PRIVATE src/main.cpp
           src/platform/buffer.cpp
           src/platform/context.cpp
+          src/platform/events.cpp
           src/platform/program.cpp
           src/platform/renderer.cpp
           src/platform/texture.cpp

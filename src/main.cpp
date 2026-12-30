@@ -1,14 +1,13 @@
-#include <SDL3/SDL_events.h>
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_timer.h>
-#include <glm/ext/scalar_constants.hpp>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
 #include <cstdlib>
 #include <filesystem>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #include "camera.hpp"
@@ -18,6 +17,7 @@
 #include "mesh.hpp"
 #include "mesh_data.hpp"
 #include "platform/context.hpp"
+#include "platform/events.hpp"
 #include "platform/program.hpp"
 #include "platform/renderer.hpp"
 #include "platform/texture.hpp"
@@ -144,15 +144,17 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
   while (running) {
     f32 const time{static_cast<f32>(SDL_GetTicks()) / SDL_MS_PER_SECOND};
 
-    SDL_Event event{};
-    while (SDL_PollEvent(&event)) {
-      switch (event.type) {
-      case SDL_EVENT_QUIT:
-        running = false;
-        break;
-      default:
-        break;
-      }
+    while (std::optional<platform::events::Event> const event{platform::events::Poll()}) {
+      std::visit(
+          [&running]<typename Event>(Event const & value) {
+            using T = std::decay_t<Event>;
+
+            if constexpr (std::is_same_v<T, platform::events::Quit>) {
+              static_cast<void>(value);
+              running = false;
+            }
+          },
+          *event);
     }
 
     Renderer::SetFaceCullingEnabled(true);
