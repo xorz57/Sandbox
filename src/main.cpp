@@ -4,6 +4,7 @@
 #include <SDL3/SDL_timer.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <spdlog/spdlog.h>
 
 #include <cstdlib>
 #include <filesystem>
@@ -36,6 +37,29 @@ struct MouseMotion final {
 };
 
 using Event = std::variant<std::monostate, Quit, MouseMotion>;
+
+std::vector<Event> PollEvents() {
+  std::vector<Event> events;
+  SDL_Event sdl_event{};
+
+  while (SDL_PollEvent(&sdl_event)) {
+    switch (sdl_event.type) {
+    case SDL_EVENT_QUIT:
+      events.emplace_back(Quit{});
+      break;
+    case SDL_EVENT_MOUSE_MOTION:
+      events.emplace_back(MouseMotion{
+          .x = sdl_event.motion.x,
+          .y = sdl_event.motion.y,
+      });
+      break;
+    default:
+      break;
+    }
+  }
+
+  return events;
+}
 
 Event ToEvent(SDL_Event const& event) {
   switch (event.type) {
@@ -166,21 +190,18 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
   while (running) {
     f32 const time{static_cast<f32>(SDL_GetTicks()) / SDL_MS_PER_SECOND};
 
-    SDL_Event event{};
-    while (SDL_PollEvent(&event)) {
+    for (Event const& event : PollEvents()) {
       std::visit(
-          [&running]<typename Event>(Event const& value) {
-            using T = std::decay_t<Event>;
-
-            static_cast<void>(value);
+          [&running](auto const& value) {
+            using T = std::decay_t<decltype(value)>;
 
             if constexpr (std::is_same_v<T, Quit>) {
               running = false;
             } else if constexpr (std::is_same_v<T, MouseMotion>) {
-              // ...
+              SPDLOG_INFO("Mouse Motion: {}, {}", value.x, value.y);
             }
           },
-          ToEvent(event));
+          event);
     }
 
     Renderer::SetFaceCullingEnabled(true);
