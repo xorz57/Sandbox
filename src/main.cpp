@@ -45,7 +45,7 @@ using platform::Renderer;
 using platform::Texture;
 using platform::Window;
 
-int main() {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
   if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
     return EXIT_FAILURE;
   }
@@ -109,7 +109,7 @@ int main() {
     return EXIT_FAILURE;
   }
 
-  glm::vec3 const ambient_light{0.01F, 0.01F, 0.01F};
+  constexpr glm::vec3 ambient_light{0.01F, 0.01F, 0.01F};
 
   std::vector<PointLight> const point_lights{
       PointLight{
