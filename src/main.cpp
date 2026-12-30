@@ -1,3 +1,4 @@
+#include <SDL3/SDL_events.h>
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_timer.h>
@@ -8,6 +9,7 @@
 #include <filesystem>
 #include <string>
 #include <type_traits>
+#include <variant>
 #include <vector>
 
 #include "camera.hpp"
@@ -17,7 +19,6 @@
 #include "mesh.hpp"
 #include "mesh_data.hpp"
 #include "platform/context.hpp"
-#include "platform/events.hpp"
 #include "platform/program.hpp"
 #include "platform/renderer.hpp"
 #include "platform/texture.hpp"
@@ -26,6 +27,26 @@
 #include "transform.hpp"
 
 namespace {
+
+struct Quit final {};
+
+struct MouseMotion final {
+  f32 x;
+  f32 y;
+};
+
+using Event = std::variant<std::monostate, Quit, MouseMotion>;
+
+Event ToEvent(SDL_Event const& event) {
+  switch (event.type) {
+  case SDL_EVENT_QUIT:
+    return Quit{};
+  case SDL_EVENT_MOUSE_MOTION:
+    return MouseMotion{.x = event.motion.x, .y = event.motion.y};
+  default:
+    return std::monostate{};
+  }
+}
 
 glm::mat4 ComputeModelMatrix(Transform const& transform) {
   glm::mat4 matrix{glm::translate(glm::mat4{1.0F}, transform.position)};
@@ -45,6 +66,7 @@ using platform::Renderer;
 using platform::Texture;
 using platform::Window;
 
+// NOLINTNEXTLINE(readability-function-cognitive-complexity)
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
   if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
     return EXIT_FAILURE;
@@ -144,17 +166,21 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
   while (running) {
     f32 const time{static_cast<f32>(SDL_GetTicks()) / SDL_MS_PER_SECOND};
 
-    while (std::optional<platform::events::Event> const event{platform::events::Poll()}) {
+    SDL_Event event{};
+    while (SDL_PollEvent(&event)) {
       std::visit(
-          [&running]<typename Event>(Event const & value) {
+          [&running]<typename Event>(Event const& value) {
             using T = std::decay_t<Event>;
 
-            if constexpr (std::is_same_v<T, platform::events::Quit>) {
-              static_cast<void>(value);
+            static_cast<void>(value);
+
+            if constexpr (std::is_same_v<T, Quit>) {
               running = false;
+            } else if constexpr (std::is_same_v<T, MouseMotion>) {
+              // ...
             }
           },
-          *event);
+          ToEvent(event));
     }
 
     Renderer::SetFaceCullingEnabled(true);
