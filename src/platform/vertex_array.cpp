@@ -34,7 +34,7 @@ std::optional<VertexArray> VertexArray::Create() {
   return std::optional<VertexArray>{VertexArray{handle}};
 }
 
-void VertexArray::SetVertexBuffer(u32 binding_index, Buffer const& buffer, isize offset, i32 stride) const {
+void VertexArray::SetVertexBuffer(u32 const binding_index, Buffer const& buffer, isize const offset, i32 const stride) const {
   glVertexArrayVertexBuffer(m_handle, binding_index, buffer.GetHandle(), offset, stride);
 }
 
@@ -225,7 +225,7 @@ void VertexArray::Unbind() { glBindVertexArray(0); }
 
 u32 VertexArray::GetHandle() const { return m_handle; }
 
-VertexArray::VertexArray(u32 handle)
+VertexArray::VertexArray(u32 const handle)
     : m_handle{handle} {}
 
 void VertexArray::Reset() {

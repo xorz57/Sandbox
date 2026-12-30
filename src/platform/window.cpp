@@ -25,7 +25,7 @@ Window& Window::operator=(Window&& other) noexcept {
   return *this;
 }
 
-std::optional<Window> Window::Create(char const* title, i32 w, i32 h) {
+std::optional<Window> Window::Create(char const* title, i32 const w, i32 const h) {
   std::unordered_map<SDL_GLAttr, i32> const attributes{
       {SDL_GL_CONTEXT_MAJOR_VERSION, 4},
       {SDL_GL_CONTEXT_MINOR_VERSION, 6},
@@ -44,7 +44,9 @@ std::optional<Window> Window::Create(char const* title, i32 w, i32 h) {
     }
   }
 
-  constexpr SDL_WindowFlags flags{SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN};
+  constexpr SDL_WindowFlags flags{
+      SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN | SDL_WINDOW_HIGH_PIXEL_DENSITY,
+  };
 
   SDL_Window* handle{SDL_CreateWindow(title, w, h, flags)};
   if (handle == nullptr) {

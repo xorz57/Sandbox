@@ -21,7 +21,7 @@ namespace platform {
 
 namespace {
 
-[[nodiscard]] std::optional<u32> CompileShader(u32 type, char const* source) {
+[[nodiscard]] std::optional<u32> CompileShader(u32 const type, char const* source) {
   u32 const shader{glCreateShader(type)};
   if (shader == 0) {
     return std::nullopt;
@@ -52,7 +52,7 @@ namespace {
   return std::optional<u32>{shader};
 }
 
-[[nodiscard]] std::optional<u32> LinkProgram(u32 vs_handle, u32 fs_handle) {
+[[nodiscard]] std::optional<u32> LinkProgram(u32 const vs_handle, u32 const fs_handle) {
   u32 const program{glCreateProgram()};
   if (program == 0) {
     return std::nullopt;
@@ -150,69 +150,69 @@ std::optional<Program> Program::Create(std::filesystem::path const& vs_path, std
 
 void Program::Use() const { glUseProgram(m_handle); }
 
-void Program::SetUniform(std::string_view name, f32 value) const {
+void Program::SetUniform(std::string_view const name, f32 const value) const {
   glProgramUniform1f(m_handle, GetUniformLocation(name), value);
 }
 
-void Program::SetUniform(std::string_view name, i32 value) const {
+void Program::SetUniform(std::string_view const name, i32 const value) const {
   glProgramUniform1i(m_handle, GetUniformLocation(name), value);
 }
 
-void Program::SetUniform(std::string_view name, u32 value) const {
+void Program::SetUniform(std::string_view const name, u32 const value) const {
   glProgramUniform1ui(m_handle, GetUniformLocation(name), value);
 }
 
-void Program::SetUniform(std::string_view name, glm::vec2 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::vec2 const& value) const {
   glProgramUniform2fv(m_handle, GetUniformLocation(name), 1, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::vec3 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::vec3 const& value) const {
   glProgramUniform3fv(m_handle, GetUniformLocation(name), 1, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::vec4 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::vec4 const& value) const {
   glProgramUniform4fv(m_handle, GetUniformLocation(name), 1, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::ivec2 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::ivec2 const& value) const {
   glProgramUniform2iv(m_handle, GetUniformLocation(name), 1, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::ivec3 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::ivec3 const& value) const {
   glProgramUniform3iv(m_handle, GetUniformLocation(name), 1, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::ivec4 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::ivec4 const& value) const {
   glProgramUniform4iv(m_handle, GetUniformLocation(name), 1, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::uvec2 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::uvec2 const& value) const {
   glProgramUniform2uiv(m_handle, GetUniformLocation(name), 1, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::uvec3 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::uvec3 const& value) const {
   glProgramUniform3uiv(m_handle, GetUniformLocation(name), 1, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::uvec4 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::uvec4 const& value) const {
   glProgramUniform4uiv(m_handle, GetUniformLocation(name), 1, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::mat2 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::mat2 const& value) const {
   glProgramUniformMatrix2fv(m_handle, GetUniformLocation(name), 1, GL_FALSE, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::mat3 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::mat3 const& value) const {
   glProgramUniformMatrix3fv(m_handle, GetUniformLocation(name), 1, GL_FALSE, glm::value_ptr(value));
 }
 
-void Program::SetUniform(std::string_view name, glm::mat4 const& value) const {
+void Program::SetUniform(std::string_view const name, glm::mat4 const& value) const {
   glProgramUniformMatrix4fv(m_handle, GetUniformLocation(name), 1, GL_FALSE, glm::value_ptr(value));
 }
 
 u32 Program::GetHandle() const { return m_handle; }
 
-Program::Program(u32 handle)
+Program::Program(u32 const handle)
     : m_handle{handle} {}
 
 i32 Program::GetUniformLocation(std::string_view name) const {

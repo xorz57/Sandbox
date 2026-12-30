@@ -69,7 +69,7 @@ MeshData MeshData::Cube() {
   cube.vertices.reserve(24);
   cube.indices.reserve(36);
 
-  auto const unit = [](u32 axis) {
+  auto const unit = [](u32 const axis) {
     return glm::vec3{axis == 0 ? 1.0F : 0.0F, axis == 1 ? 1.0F : 0.0F, axis == 2 ? 1.0F : 0.0F};
   };
 

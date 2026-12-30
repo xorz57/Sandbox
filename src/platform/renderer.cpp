@@ -11,7 +11,7 @@ namespace platform {
 
 namespace {
 
-void SetCapability(u32 capability, bool enabled) { enabled ? glEnable(capability) : glDisable(capability); }
+void SetCapability(u32 const capability, bool const enabled) { enabled ? glEnable(capability) : glDisable(capability); }
 
 [[nodiscard]] u32 ToGLPrimitiveType(Renderer::PrimitiveType const primitive_type) {
   switch (primitive_type) {
@@ -35,7 +35,7 @@ void SetCapability(u32 capability, bool enabled) { enabled ? glEnable(capability
   std::unreachable();
 }
 
-[[nodiscard]] u32 ToGLIndexType(Renderer::IndexType index_type) {
+[[nodiscard]] u32 ToGLIndexType(Renderer::IndexType const index_type) {
   switch (index_type) {
     using enum Renderer::IndexType;
   case U8:
@@ -49,7 +49,7 @@ void SetCapability(u32 capability, bool enabled) { enabled ? glEnable(capability
   std::unreachable();
 }
 
-[[nodiscard]] u32 ToGLBlendFactor(Renderer::BlendFactor blend_factor) {
+[[nodiscard]] u32 ToGLBlendFactor(Renderer::BlendFactor const blend_factor) {
   switch (blend_factor) {
     using enum Renderer::BlendFactor;
   case Zero:
@@ -79,18 +79,18 @@ void SetCapability(u32 capability, bool enabled) { enabled ? glEnable(capability
 
 } // namespace
 
-void Renderer::SetViewport(i32 x, i32 y, i32 w, i32 h) { glViewport(x, y, w, h); }
+void Renderer::SetViewport(i32 const x, i32 const y, i32 const w, i32 const h) { glViewport(x, y, w, h); }
 
 void Renderer::SetClearColor(glm::vec4 const& color) {
   // NOLINTNEXTLINE(cppcoreguidelines-pro-type-union-access)
   glClearColor(color.r, color.g, color.b, color.a);
 }
 
-void Renderer::SetMultisamplingEnabled(bool enabled) { SetCapability(GL_MULTISAMPLE, enabled); }
+void Renderer::SetMultisamplingEnabled(bool const enabled) { SetCapability(GL_MULTISAMPLE, enabled); }
 
-void Renderer::SetFaceCullingEnabled(bool enabled) { SetCapability(GL_CULL_FACE, enabled); }
+void Renderer::SetFaceCullingEnabled(bool const enabled) { SetCapability(GL_CULL_FACE, enabled); }
 
-void Renderer::SetFaceCullingMode(FaceCullingMode mode) {
+void Renderer::SetFaceCullingMode(FaceCullingMode const mode) {
   switch (mode) {
     using enum FaceCullingMode;
   case Front:
@@ -117,24 +117,24 @@ void Renderer::SetWinding(Winding winding) {
   }
 }
 
-void Renderer::SetWireframeEnabled(bool enabled) { glPolygonMode(GL_FRONT_AND_BACK, enabled ? GL_LINE : GL_FILL); }
+void Renderer::SetWireframeEnabled(bool const enabled) { glPolygonMode(GL_FRONT_AND_BACK, enabled ? GL_LINE : GL_FILL); }
 
-void Renderer::SetDepthTestingEnabled(bool enabled) { SetCapability(GL_DEPTH_TEST, enabled); }
+void Renderer::SetDepthTestingEnabled(bool const enabled) { SetCapability(GL_DEPTH_TEST, enabled); }
 
-void Renderer::SetFramebufferSRGBEnabled(bool enabled) { SetCapability(GL_FRAMEBUFFER_SRGB, enabled); }
+void Renderer::SetFramebufferSRGBEnabled(bool const enabled) { SetCapability(GL_FRAMEBUFFER_SRGB, enabled); }
 
-void Renderer::SetBlendingEnabled(bool enabled) { SetCapability(GL_BLEND, enabled); }
+void Renderer::SetBlendingEnabled(bool const enabled) { SetCapability(GL_BLEND, enabled); }
 
-void Renderer::SetBlendFunction(BlendFactor source, BlendFactor destination) {
+void Renderer::SetBlendFunction(BlendFactor const source, BlendFactor const destination) {
   glBlendFunc(ToGLBlendFactor(source), ToGLBlendFactor(destination));
 }
 
 void Renderer::Clear() { glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); }
 
 void Renderer::DrawIndexed(VertexArray const& vertex_array,
-                           PrimitiveType primitive_type,
-                           IndexType index_type,
-                           i32 index_count) {
+                           PrimitiveType const primitive_type,
+                           IndexType const index_type,
+                           i32 const index_count) {
   auto const mode{ToGLPrimitiveType(primitive_type)};
   auto const type{ToGLIndexType(index_type)};
 

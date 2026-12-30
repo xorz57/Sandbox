@@ -54,7 +54,7 @@ std::optional<Texture> Texture::Create(std::filesystem::path const& path, ColorS
     return std::nullopt;
   }
 
-  PixelFormat pixel_format{};
+  PixelFormat pixel_format;
 
   bool const srgb{color_space == ColorSpace::SRGB};
 
@@ -109,13 +109,13 @@ std::optional<Texture> Texture::Create(std::filesystem::path const& path, ColorS
   return std::optional<Texture>{Texture{handle}};
 }
 
-void Texture::Bind(u32 unit) const { glBindTextureUnit(unit, m_handle); }
+void Texture::Bind(u32 const unit) const { glBindTextureUnit(unit, m_handle); }
 
-void Texture::Unbind(u32 unit) { glBindTextureUnit(unit, 0); }
+void Texture::Unbind(u32 const unit) { glBindTextureUnit(unit, 0); }
 
 u32 Texture::GetHandle() const { return m_handle; }
 
-Texture::Texture(u32 handle)
+Texture::Texture(u32 const handle)
     : m_handle{handle} {}
 
 void Texture::Reset() {

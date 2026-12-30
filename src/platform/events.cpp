@@ -20,11 +20,10 @@ std::optional<Event> ToEvent(SDL_Event const& event) {
 std::optional<Event> Poll() {
   SDL_Event event{};
   while (SDL_PollEvent(&event)) {
-    if (std::optional<Event> converted{ToEvent(event)}) {
-      return converted;
+    if (std::optional<Event> const result{ToEvent(event)}) {
+      return result;
     }
   }
-
   return std::nullopt;
 }
 
