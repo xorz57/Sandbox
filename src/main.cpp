@@ -36,7 +36,7 @@ struct MouseMotion final {
   f32 y;
 };
 
-using Event = std::variant<std::monostate, Quit, MouseMotion>;
+using Event = std::variant<Quit, MouseMotion>;
 
 std::vector<Event> PollEvents() {
   std::vector<Event> events;
@@ -59,17 +59,6 @@ std::vector<Event> PollEvents() {
   }
 
   return events;
-}
-
-Event ToEvent(SDL_Event const& event) {
-  switch (event.type) {
-  case SDL_EVENT_QUIT:
-    return Quit{};
-  case SDL_EVENT_MOUSE_MOTION:
-    return MouseMotion{.x = event.motion.x, .y = event.motion.y};
-  default:
-    return std::monostate{};
-  }
 }
 
 glm::mat4 ComputeModelMatrix(Transform const& transform) {
@@ -192,8 +181,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
 
     for (Event const& event : PollEvents()) {
       std::visit(
-          [&running](auto const& value) {
-            using T = std::decay_t<decltype(value)>;
+          [&running]<typename Event>(Event const& value) {
+            using T = std::decay_t<Event>;
 
             if constexpr (std::is_same_v<T, Quit>) {
               running = false;
