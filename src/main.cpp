@@ -1,4 +1,3 @@
-#include <SDL3/SDL_events.h>
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_timer.h>
@@ -9,7 +8,6 @@
 #include <cstdlib>
 #include <filesystem>
 #include <string>
-#include <type_traits>
 #include <variant>
 #include <vector>
 
@@ -20,6 +18,7 @@
 #include "mesh.hpp"
 #include "mesh_data.hpp"
 #include "platform/context.hpp"
+#include "platform/event.hpp"
 #include "platform/program.hpp"
 #include "platform/renderer.hpp"
 #include "platform/texture.hpp"
@@ -29,37 +28,10 @@
 
 namespace {
 
-struct Quit final {};
-
-struct MouseMotion final {
-  f32 x;
-  f32 y;
+template <class... Ts>
+struct Overloaded : Ts... {
+  using Ts::operator()...;
 };
-
-using Event = std::variant<Quit, MouseMotion>;
-
-std::vector<Event> PollEvents() {
-  std::vector<Event> events;
-  SDL_Event sdl_event{};
-
-  while (SDL_PollEvent(&sdl_event)) {
-    switch (sdl_event.type) {
-    case SDL_EVENT_QUIT:
-      events.emplace_back(Quit{});
-      break;
-    case SDL_EVENT_MOUSE_MOTION:
-      events.emplace_back(MouseMotion{
-          .x = sdl_event.motion.x,
-          .y = sdl_event.motion.y,
-      });
-      break;
-    default:
-      break;
-    }
-  }
-
-  return events;
-}
 
 glm::mat4 ComputeModelMatrix(Transform const& transform) {
   glm::mat4 matrix{glm::translate(glm::mat4{1.0F}, transform.position)};
@@ -80,7 +52,7 @@ using platform::Texture;
 using platform::Window;
 
 // NOLINTNEXTLINE(readability-function-cognitive-complexity)
-int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) noexcept {
   if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
     return EXIT_FAILURE;
   }
@@ -179,18 +151,14 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
   while (running) {
     f32 const time{static_cast<f32>(SDL_GetTicks()) / SDL_MS_PER_SECOND};
 
-    for (Event const& event : PollEvents()) {
-      std::visit(
-          [&running]<typename Event>(Event const& value) {
-            using T = std::decay_t<Event>;
-
-            if constexpr (std::is_same_v<T, Quit>) {
-              running = false;
-            } else if constexpr (std::is_same_v<T, MouseMotion>) {
-              SPDLOG_INFO("Mouse Motion: {}, {}", value.x, value.y);
-            }
-          },
-          event);
+    for (platform::Event const& event : platform::PollEvents()) {
+      std::visit(Overloaded{
+                     [&running](platform::event::Quit const&) { running = false; },
+                     [](platform::event::MouseMotion const& mouse_motion) {
+                       SPDLOG_INFO("Mouse Motion: {}, {}", mouse_motion.x, mouse_motion.y);
+                     },
+                 },
+                 event);
     }
 
     Renderer::SetFaceCullingEnabled(true);
