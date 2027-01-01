@@ -17,7 +17,9 @@ struct MouseMotion final {
 } // namespace platform::event
 
 namespace platform {
+
 using Event = std::variant<event::Quit, event::MouseMotion>;
 
 std::vector<Event> PollEvents();
+
 } // namespace platform
