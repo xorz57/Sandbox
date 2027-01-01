@@ -1,8 +1,11 @@
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_timer.h>
+#include <backends/imgui_impl_opengl3.h>
+#include <backends/imgui_impl_sdl3.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <imgui.h>
 #include <spdlog/spdlog.h>
 
 #include <cstdlib>
@@ -65,7 +68,9 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) noexcept {
 
   auto const assets{std::filesystem::path{base_path} / "assets"};
 
-  auto window{Window::Create("Sandbox", 1'280, 720)};
+  f32 const main_scale{SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay())};
+
+  auto window{Window::Create("Sandbox", static_cast<i32>(1'280 * main_scale), static_cast<i32>(720 * main_scale))};
   if (!window) {
     return EXIT_FAILURE;
   }
@@ -85,6 +90,33 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) noexcept {
 
   Renderer::SetBlendingEnabled(true);
   Renderer::SetBlendFunction(Renderer::BlendFactor::SourceAlpha, Renderer::BlendFactor::OneMinusSourceAlpha);
+
+  IMGUI_CHECKVERSION();
+  ImGui::CreateContext();
+  ImGuiIO& io{ImGui::GetIO()};
+  static_cast<void>(io);
+  io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+  io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;
+  io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+  io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+
+  ImGuiStyle& style{ImGui::GetStyle()};
+  ImGui::StyleColorsDark();
+  style.FrameRounding = 3.0F;
+  style.GrabRounding = 3.0F;
+
+  style.ScaleAllSizes(main_scale);
+  style.FontScaleDpi = main_scale;
+  io.ConfigDpiScaleFonts = true;
+  io.ConfigDpiScaleViewports = true;
+
+  if (static_cast<bool>(io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable)) {
+    style.WindowRounding = 0.0F;
+    style.Colors[ImGuiCol_WindowBg].w = 1.0F;
+  }
+
+  ImGui_ImplSDL3_InitForOpenGL(window->GetHandle(), context->GetHandle());
+  ImGui_ImplOpenGL3_Init();
 
   auto const cube_mesh{Mesh::Create(MeshData::Cube())};
   if (!cube_mesh) {
@@ -167,6 +199,15 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) noexcept {
 
     auto const [w, h]{window->GetSize()};
 
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGui_ImplSDL3_NewFrame();
+    ImGui::NewFrame();
+
+    bool flag{true};
+    ImGui::ShowDemoWindow(&flag);
+
+    ImGui::Render();
+
     Renderer::SetViewport(0, 0, w, h);
     Renderer::SetClearColor({0.0F, 0.0F, 0.0F, 1.0F});
     Renderer::Clear();
@@ -242,6 +283,16 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) noexcept {
       unlit_program->SetUniform("u_model_matrix", ComputeModelMatrix(transform));
       unlit_program->SetUniform("u_color", point_lights.at(i).color);
       cube_mesh->Draw();
+    }
+
+    Renderer::SetFramebufferSRGBEnabled(false);
+
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+    if (static_cast<bool>(io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable)) {
+      ImGui::UpdatePlatformWindows();
+      ImGui::RenderPlatformWindowsDefault();
+      SDL_GL_MakeCurrent(window->GetHandle(), context->GetHandle());
     }
 
     Context::SwapBuffers(*window);
